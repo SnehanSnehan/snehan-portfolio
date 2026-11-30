@@ -189,27 +189,29 @@ export default function ChurnSegmentExplorer() {
         so low-recency segments show very high churn.
       </p>
 
-      <table className="sr-only">
-        <caption>Customer segments: customer count, churn rate and average spend</caption>
-        <thead>
-          <tr>
-            <th scope="col">Segment</th>
-            <th scope="col">Customers</th>
-            <th scope="col">Churn rate</th>
-            <th scope="col">Average spend</th>
-          </tr>
-        </thead>
-        <tbody>
-          {SEGMENTS.map((s) => (
-            <tr key={s.id}>
-              <th scope="row">{s.name}</th>
-              <td>{fmt(s.customers)}</td>
-              <td>{s.churn}%</td>
-              <td>R${s.spend}</td>
+      <div className="sr-only">
+        <table>
+          <caption>Customer segments: customer count, churn rate and average spend</caption>
+          <thead>
+            <tr>
+              <th scope="col">Segment</th>
+              <th scope="col">Customers</th>
+              <th scope="col">Churn rate</th>
+              <th scope="col">Average spend</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {SEGMENTS.map((s) => (
+              <tr key={s.id}>
+                <th scope="row">{s.name}</th>
+                <td>{fmt(s.customers)}</td>
+                <td>{s.churn}%</td>
+                <td>R${s.spend}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

@@ -290,29 +290,31 @@ export default function KarnatakaDistrictMap() {
         Exact counts: project SQL.
       </p>
 
-      <table className="sr-only">
-        <caption>
-          Tourism facilities by district (exact count where stated, otherwise colour class range)
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">District</th>
-            <th scope="col">Facilities</th>
-            <th scope="col">Colour class range</th>
-          </tr>
-        </thead>
-        <tbody>
-          {[...KARNATAKA_DISTRICTS]
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map((d) => (
-              <tr key={d.id}>
-                <th scope="row">{d.name}</th>
-                <td>{d.count != null ? fmt(d.count) : "exact count not stated"}</td>
-                <td>{KARNATAKA_CLASS_RANGES[d.cls]}</td>
-              </tr>
-            ))}
-        </tbody>
-      </table>
+      <div className="sr-only">
+        <table>
+          <caption>
+            Tourism facilities by district (exact count where stated, otherwise colour class range)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">District</th>
+              <th scope="col">Facilities</th>
+              <th scope="col">Colour class range</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...KARNATAKA_DISTRICTS]
+              .sort((a, b) => a.name.localeCompare(b.name))
+              .map((d) => (
+                <tr key={d.id}>
+                  <th scope="row">{d.name}</th>
+                  <td>{d.count != null ? fmt(d.count) : "exact count not stated"}</td>
+                  <td>{KARNATAKA_CLASS_RANGES[d.cls]}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
