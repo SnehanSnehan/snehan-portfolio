@@ -46,7 +46,10 @@ export default function ContactPage() {
       <main className="mx-auto w-full max-w-xl flex-1 px-6 py-16">
         <h1 className="font-display text-3xl font-semibold">Contact</h1>
         <Reveal>
-          <div className="mt-8 rounded-md border border-accent/40 bg-surface px-5 py-4 text-foreground">
+          <div
+            role="status"
+            className="mt-8 rounded-md border border-accent/40 bg-surface px-5 py-4 text-foreground"
+          >
             Message sent — I&apos;ll get back to you soon.
           </div>
         </Reveal>
@@ -150,7 +153,10 @@ export default function ContactPage() {
           </label>
 
           {status === "error" && (
-            <div className="rounded-md border border-red-500/40 bg-surface px-4 py-3 text-sm text-red-400">
+            <div
+              role="alert"
+              className="rounded-md border border-red-500/40 bg-surface px-4 py-3 text-sm text-red-400"
+            >
               Something went wrong sending that — please try again, or email
               directly at{" "}
               <a href={`mailto:${EMAIL}`} className="underline">
