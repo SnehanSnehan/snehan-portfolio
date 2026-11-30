@@ -62,12 +62,12 @@ before (full STAR case study, Action-weighted).
 **Repo:** `https://github.com/SnehanSnehan/ecommerce-churn-analysis`
 **Tags:** R, RFM Segmentation, Logistic regression (baseline)
 
-- **Situation:** E-commerce businesses often don't know which customers are about
-  to churn until it's too late — most analysis is reactive rather than predictive.
+- **Situation:** E-commerce businesses often only notice customers have stopped
+  buying once it is too late.
 - **Task:** Analyze real transaction data from a Brazilian e-commerce marketplace
   to understand churn drivers and produce concrete, data-backed retention
   recommendations, not just descriptive statistics.
-- **Action:** I worked with 99,441 real transactions across 93,358 customers
+- **Action:** I worked with 96,478 delivered orders from 93,358 customers
   (Olist/Kaggle dataset, Sep 2016–Oct 2018). I built an RFM (Recency, Frequency,
   Monetary) segmentation model to split customers into 5 distinct groups —
   Champions, Loyal, Potential Loyalists, At Risk, and Lost — then fitted a
@@ -204,7 +204,7 @@ note in Section 6 below)
 - **Result:** On average, finishers spent about 1h19 swimming, 6h54 cycling and
   4h59 running. Professional athletes finished about 3.8 hours faster than
   age-groupers, and average finish time was 13.5 hours — with a weak but positive
-  age-performance relationship (r = 0.19) (some 50+ and 60+ athletes still posted
+  age-performance relationship (r = 0.19; some 50+ and 60+ athletes still posted
   competitive times).
 - **Metrics:** 1,045 athletes analyzed · full 3-segment (swim/bike/run) breakdown
   · pro vs. age-group performance comparison

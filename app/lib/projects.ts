@@ -46,10 +46,10 @@ export const projects: Project[] = [
     metaDescription:
       "Analysis of 93,358 e-commerce customers found a 70.7% churn rate (no purchase in 180+ days) and 12,298 in the At Risk RFM segment, across 5 segments.",
     situation:
-      "E-commerce businesses often don't know which customers are about to churn until it's too late — most analysis is reactive rather than predictive.",
+      "E-commerce businesses often only notice customers have stopped buying once it is too late.",
     task: "Analyze real transaction data from a Brazilian e-commerce marketplace to understand churn drivers and produce concrete, data-backed retention recommendations, not just descriptive statistics.",
     action:
-      "I worked with 99,441 real transactions across 93,358 customers (Olist/Kaggle dataset, Sep 2016–Oct 2018). I built an RFM (Recency, Frequency, Monetary) segmentation model to split customers into 5 distinct groups — Champions, Loyal, Potential Loyalists, At Risk, and Lost — then fitted a logistic regression on order history, which scored 70.78% accuracy against 70.66% for predicting that everyone churns, so it showed no useful signal; the analysis therefore rests on the RFM segmentation. I translated the statistical output into a 3-tier business strategy (immediate/medium-term/long-term actions) with recommended actions for each tier.",
+      "I worked with 96,478 delivered orders from 93,358 customers (Olist/Kaggle dataset, Sep 2016–Oct 2018). I built an RFM (Recency, Frequency, Monetary) segmentation model to split customers into 5 distinct groups — Champions, Loyal, Potential Loyalists, At Risk, and Lost — then fitted a logistic regression on order history, which scored 70.78% accuracy against 70.66% for predicting that everyone churns, so it showed no useful signal; the analysis therefore rests on the RFM segmentation. I translated the statistical output into a 3-tier business strategy (immediate/medium-term/long-term actions) with recommended actions for each tier.",
     result:
       "Identified a 70.7% baseline churn rate and the 12,298 customers in the At Risk RFM segment (97% have already gone 180+ days without a purchase) for win-back campaigns. Illustrative scenario: if 10% of At Risk customers (about 1,230) moved up to Loyal-level spend (R$215 vs R$69 average), that is roughly R$180K in revenue.",
     metrics: [
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     action:
       "I processed race data from 1,045 athletes, converting race times from HH:MM:SS into numeric hours, extracting age from age-group categories, and reshaping the data for segment-level (swim/bike/run) comparison. Using R (dplyr, ggplot2), I analyzed performance by age group, gender, and race segment, and compared professional athletes against age-groupers.",
     result:
-      "On average, finishers spent about 1h19 swimming, 6h54 cycling and 4h59 running. Professional athletes finished about 3.8 hours faster than age-groupers, and average finish time was 13.5 hours — with a weak but positive age-performance relationship (r = 0.19) (some 50+ and 60+ athletes still posted competitive times).",
+      "On average, finishers spent about 1h19 swimming, 6h54 cycling and 4h59 running. Professional athletes finished about 3.8 hours faster than age-groupers, and average finish time was 13.5 hours — with a weak but positive age-performance relationship (r = 0.19; some 50+ and 60+ athletes still posted competitive times).",
     metrics: [
       "1,045 athletes analyzed",
       "full 3-segment (swim/bike/run) breakdown",

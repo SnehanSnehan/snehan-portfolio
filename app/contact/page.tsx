@@ -57,7 +57,7 @@ export default function ContactPage() {
         <Reveal className="mt-12 flex flex-wrap gap-6 border-t border-border pt-8 text-sm">
           <a
             href={`mailto:${EMAIL}`}
-            className="text-muted transition-colors hover:text-foreground"
+            className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
           >
             Email
           </a>
@@ -65,7 +65,7 @@ export default function ContactPage() {
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted transition-colors hover:text-foreground"
+            className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
           >
             GitHub
           </a>
@@ -73,7 +73,7 @@ export default function ContactPage() {
             href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted transition-colors hover:text-foreground"
+            className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
           >
             LinkedIn
           </a>
@@ -181,7 +181,7 @@ export default function ContactPage() {
       <Reveal className="mt-12 flex flex-wrap gap-6 border-t border-border pt-8 text-sm">
         <a
           href={`mailto:${EMAIL}`}
-          className="text-muted transition-colors hover:text-foreground"
+          className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
         >
           Email
         </a>
@@ -189,7 +189,7 @@ export default function ContactPage() {
           href={GITHUB_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-muted transition-colors hover:text-foreground"
+          className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
         >
           GitHub
         </a>
@@ -197,7 +197,7 @@ export default function ContactPage() {
           href={LINKEDIN_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-muted transition-colors hover:text-foreground"
+          className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
         >
           LinkedIn
         </a>
