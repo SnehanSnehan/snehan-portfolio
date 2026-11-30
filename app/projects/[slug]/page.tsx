@@ -239,6 +239,10 @@ export default async function ProjectDetailPage({
             <div className="mt-4">
               <ChurnSegmentExplorer />
             </div>
+            <p className="mt-3 text-xs text-muted">
+              Segment churn rates are partly circular: the RFM score includes recency, which also
+              defines churn.
+            </p>
             <p className="mt-3 font-mono text-xs text-muted">
               Source: customer_summary_with_segments.csv (ecommerce-churn-analysis repo)
             </p>

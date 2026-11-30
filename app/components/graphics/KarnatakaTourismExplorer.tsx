@@ -9,7 +9,7 @@ const BY_TYPE = [
   { name: "Restaurants", n: 5854 },
 ];
 const MUSEUMS = [
-  { name: "Bangalore", n: 20, note: "42% of Karnataka's museums" },
+  { name: "Bangalore", n: 20, note: "43% of Karnataka's museums" },
   { name: "Mysore", n: 6, note: "" },
 ];
 

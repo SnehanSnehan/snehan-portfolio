@@ -60,7 +60,7 @@ before (full STAR case study, Action-weighted).
 ## 2. E-Commerce Customer Churn Analysis
 
 **Repo:** `https://github.com/SnehanSnehan/ecommerce-churn-analysis`
-**Tags:** R, RFM Segmentation, Predictive Modeling
+**Tags:** R, RFM Segmentation, Logistic regression (baseline)
 
 - **Situation:** E-commerce businesses often don't know which customers are about
   to churn until it's too late — most analysis is reactive rather than predictive.
@@ -70,16 +70,24 @@ before (full STAR case study, Action-weighted).
 - **Action:** I worked with 99,441 real transactions across 93,358 customers
   (Olist/Kaggle dataset, Sep 2016–Oct 2018). I built an RFM (Recency, Frequency,
   Monetary) segmentation model to split customers into 5 distinct groups —
-  Champions, Loyal, Potential Loyalists, At Risk, and Lost — then trained a
-  logistic regression model to identify customers at risk of churning before they
-  actually left. I translated the statistical output into a 3-tier business
-  strategy (immediate/medium-term/long-term actions) with recommended actions for each tier.
-- **Result:** Identified a 70.7% baseline churn rate and 12,298 "at-risk"
-  customers for immediate re-engagement. Illustrative scenario: if 10% of At Risk
-  customers (about 1,230) moved up to Loyal-level spend (R$215 vs R$69 average),
-  that is roughly R$180K in revenue.
-- **Metrics:** 99,441 transactions analyzed · 5 customer segments identified ·
-  70.7% churn rate diagnosed
+  Champions, Loyal, Potential Loyalists, At Risk, and Lost — then fitted a
+  logistic regression on order history, which scored 70.78% accuracy against
+  70.66% for predicting that everyone churns, so it showed no useful signal; the
+  analysis therefore rests on the RFM segmentation. I translated the statistical
+  output into a 3-tier business strategy (immediate/medium-term/long-term
+  actions) with recommended actions for each tier.
+- **Result:** Identified a 70.7% baseline churn rate and the 12,298 customers in
+  the At Risk RFM segment (97% have already gone 180+ days without a purchase)
+  for win-back campaigns. Illustrative scenario: if 10% of At Risk customers
+  (about 1,230) moved up to Loyal-level spend (R$215 vs R$69 average), that is
+  roughly R$180K in revenue.
+- **Metrics:** 96,478 delivered orders from 93,358 customers analysed · 5 customer
+  segments identified · 70.7% churn rate diagnosed
+- **Meta description:** Analysis of 93,358 e-commerce customers found a 70.7%
+  churn rate (no purchase in 180+ days) and 12,298 in the At Risk RFM segment,
+  across 5 segments.
+- **Note under the explorer:** Segment churn rates are partly circular: the RFM
+  score includes recency, which also defines churn.
 - **Segments** (customers / churn rate / average spend):
 
   | Segment | Customers | Churn | Avg spend |
@@ -91,7 +99,7 @@ before (full STAR case study, Action-weighted).
   | Lost | 3,168 | 100% | R$48 |
 
   Source of truth: customer_summary_with_segments.csv in the
-  ecommerce-churn-analysis repo. The README segment table is out of date.
+  ecommerce-churn-analysis repo.
 
 ---
 
@@ -146,6 +154,8 @@ note in Section 6 below)
   200-500m in urban areas.
 - **Metrics:** 8,000+ facilities analyzed · 30 districts covered · 4,937 of 8,044
   facilities in Bangalore · Bangalore has 14.5x Mysore's facilities
+- **Museums (explorer):** Bangalore 20, 43% of Karnataka's museums (20 of 47);
+  Mysore 6
 
 ---
 
@@ -157,8 +167,9 @@ note in Section 6 below)
 - **Situation:** Understanding what actually drives population health outcomes
   globally requires looking past single-country statistics to real cross-country
   patterns in spending, mortality, and life expectancy.
-- **Task:** Analyze WHO/World Bank/UN health indicator data (1999–2022) to test
-  specific hypotheses about healthcare spending, life expectancy, and mortality.
+- **Task:** Analyze World Bank indicators (World Bank Global Health Indicators
+  dataset) for 1999–2023 to test specific hypotheses about healthcare spending,
+  life expectancy, and mortality.
 - **Action:** I cleaned and standardized country-level health data spanning over
   two decades, handling missing values and building regional groupings for
   comparison. I used R (dplyr, ggplot2, tidyr) to analyze the relationship between
@@ -170,7 +181,7 @@ note in Section 6 below)
   under-5 mortality (55.6 per 1,000) is about 9x North America's and 15x
   Europe's. Africa gained about 9 years of life expectancy between 2000 and 2019
   (54.7 to 63.9), and the gap to Europe narrowed from about 21 to about 17 years.
-- **Metrics:** data spanning 1999–2022 · 4 major visualizations produced ·
+- **Metrics:** data spanning 1999–2023 · 4 major visualizations produced ·
   cross-country regional comparison
 
 ---
@@ -191,10 +202,10 @@ note in Section 6 below)
   (dplyr, ggplot2), I analyzed performance by age group, gender, and race segment,
   and compared professional athletes against age-groupers.
 - **Result:** On average, finishers spent about 1h19 swimming, 6h54 cycling and
-  4h59 running. Professional athletes finished 3-4 hours faster than
-  age-groupers, and average finish time was 13.5 hours — with a clear but
-  non-deterministic age-performance correlation (some 50+ and 60+ athletes still
-  posted competitive times).
+  4h59 running. Professional athletes finished about 3.8 hours faster than
+  age-groupers, and average finish time was 13.5 hours — with a weak but positive
+  age-performance relationship (r = 0.19) (some 50+ and 60+ athletes still posted
+  competitive times).
 - **Metrics:** 1,045 athletes analyzed · full 3-segment (swim/bike/run) breakdown
   · pro vs. age-group performance comparison
 
