@@ -134,13 +134,13 @@ export default function ContactPage() {
             />
           </div>
 
-          <label className="flex items-start gap-2 text-sm text-muted">
+          <label className="flex min-h-6 items-start gap-2 text-sm text-muted">
             <input
               type="checkbox"
               required
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
-              className="mt-1"
+              className="h-5 w-5 shrink-0"
             />
             <span>
               I understand this message is sent via Formspree (a third-party

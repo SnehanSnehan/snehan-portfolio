@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="flex items-center gap-6">
           <a
             href={`mailto:${EMAIL}`}
-            className="transition-colors hover:text-foreground"
+            className="-my-1 inline-block py-1 transition-colors hover:text-foreground"
           >
             Email
           </a>
@@ -16,7 +16,7 @@ export default function Footer() {
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
+            className="-my-1 inline-block py-1 transition-colors hover:text-foreground"
           >
             GitHub
           </a>
@@ -24,7 +24,7 @@ export default function Footer() {
             href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
+            className="-my-1 inline-block py-1 transition-colors hover:text-foreground"
           >
             LinkedIn
           </a>

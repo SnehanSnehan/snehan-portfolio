@@ -14,7 +14,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
         <Link
           href="/"
-          className="font-display text-2xl font-semibold tracking-tight"
+          className="-my-1 inline-block py-1 font-display text-2xl font-semibold tracking-tight"
         >
           Snehan
         </Link>
@@ -24,7 +24,7 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-muted transition-colors hover:text-foreground"
+              className="-my-1 inline-block py-1 text-sm text-muted transition-colors hover:text-foreground"
             >
               {link.label}
             </Link>
