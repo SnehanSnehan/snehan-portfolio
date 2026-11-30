@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
+import { useReducedMotionAfterHydration } from "../lib/useReducedMotionAfterHydration";
 
 type Direction = "up" | "left" | "right";
 
@@ -45,7 +46,7 @@ export default function StagedReveal({
   direction?: Direction;
   className?: string;
 }) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useReducedMotionAfterHydration();
 
   if (shouldReduceMotion) {
     return <div className={className}>{children}</div>;

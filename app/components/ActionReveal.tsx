@@ -1,10 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { useReducedMotionAfterHydration } from "../lib/useReducedMotionAfterHydration";
 
 export default function ActionReveal({ children }: { children: ReactNode }) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useReducedMotionAfterHydration();
 
   if (shouldReduceMotion) {
     return (

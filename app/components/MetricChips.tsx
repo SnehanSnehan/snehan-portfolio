@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import CountingChip from "./CountingChip";
+import { useReducedMotionAfterHydration } from "../lib/useReducedMotionAfterHydration";
 
 const container: Variants = {
   hidden: {},
@@ -11,7 +12,7 @@ const container: Variants = {
 };
 
 export default function MetricChips({ metrics }: { metrics: string[] }) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useReducedMotionAfterHydration();
 
   if (shouldReduceMotion) {
     return (

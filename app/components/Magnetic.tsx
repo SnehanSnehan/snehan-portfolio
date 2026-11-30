@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useRef, type MouseEvent, type ReactNode } from "react";
+import { useReducedMotionAfterHydration } from "../lib/useReducedMotionAfterHydration";
 
 const MAX_PULL = 12;
 
@@ -13,7 +14,7 @@ export default function Magnetic({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useReducedMotionAfterHydration();
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);

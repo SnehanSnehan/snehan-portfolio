@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
+import { useReducedMotionAfterHydration } from "../lib/useReducedMotionAfterHydration";
 
 const container: Variants = {
   hidden: {},
@@ -19,7 +20,7 @@ const tag: Variants = {
 };
 
 export default function TechStackTags({ items }: { items: string[] }) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useReducedMotionAfterHydration();
 
   if (shouldReduceMotion) {
     return (

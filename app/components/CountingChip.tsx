@@ -40,12 +40,19 @@ export default function CountingChip({ metric }: { metric: string }) {
   const parsed = parseMetric(metric);
   // Text shown while counting up; null until the chip first scrolls into view.
   const [animated, setAnimated] = useState<string | null>(null);
-  // No number to count, or reduced motion: show the final text directly
-  // (derived, rather than set from inside the effect).
-  const display =
-    !parsed || shouldReduceMotion
-      ? metric
-      : (animated ?? parsed.prefix + "0" + parsed.suffix);
+  // Both texts are rendered and CSS picks one, so the server and client markup
+  // match and reduced motion shows the final text from the first paint, before
+  // any JavaScript runs. Without a number to count there is only the final text.
+  const display = parsed ? (
+    <>
+      <span className="motion-reduce:hidden">
+        {animated ?? parsed.prefix + "0" + parsed.suffix}
+      </span>
+      <span className="hidden motion-reduce:inline">{metric}</span>
+    </>
+  ) : (
+    metric
+  );
   const ref = useRef<HTMLSpanElement>(null);
   const hasAnimated = useRef(false);
 
