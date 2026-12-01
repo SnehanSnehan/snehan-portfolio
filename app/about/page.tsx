@@ -4,7 +4,7 @@ import { pageMetadata } from "../lib/site";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "MSc Data Science & Analytics student at Maynooth University, originally from Bangalore and now based in Dublin. Skills: Python, R, SQL, Power BI, PostGIS.",
+    "MSc Data Science & Analytics graduate at Maynooth University, originally from Bangalore and now based in Dublin. Skills: Python, R, SQL, Power BI, PostGIS.",
   path: "/about",
 });
 
@@ -39,7 +39,7 @@ export default function AboutPage() {
 
       <Reveal className="mt-8 flex flex-col gap-4 text-muted">
         <p>
-          I&apos;m an MSc Data Science &amp; Analytics student at Maynooth
+          I&apos;m an MSc Data Science &amp; Analytics graduate at Maynooth
           University, originally from Bangalore and now based in Dublin. I
           like problems where the data is messy before it&apos;s useful —
           cleaning, modelling, and turning it into something a non-technical
