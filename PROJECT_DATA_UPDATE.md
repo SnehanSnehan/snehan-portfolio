@@ -221,7 +221,7 @@ note in Section 6 below)
 **Repo:** `https://github.com/SnehanSnehan/msc-dissertation-student-satisfaction-ireland`
 **Tags:** R, Logistic regression, Ordinal regression, Survey data, Model
 diagnostics, R Markdown
-**Link label:** Dissertation and write-up → (the repo has no code yet)
+**Link label:** Dissertation and code →
 
 - **Situation:** In the StudentSurvey.ie data, the number of international
   Masters Taught respondents grew by about 82% between 2019 and 2023, from just

@@ -43,7 +43,7 @@ export const projects: Project[] = [
       "R Markdown",
     ],
     githubUrl: "https://github.com/SnehanSnehan/msc-dissertation-student-satisfaction-ireland",
-    linkLabel: "Dissertation and write-up →",
+    linkLabel: "Dissertation and code →",
     dataNote:
       "The survey data is licensed from ISSDA and is not included; the findings are my own analysis.",
     metaDescription:
