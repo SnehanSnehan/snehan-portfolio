@@ -60,7 +60,7 @@ export const projects: Project[] = [
     metrics: [
       "12,933 Masters Taught students surveyed (2019 and 2023)",
       "5.1-point satisfaction gap in 2019, none in 2023",
-      "International share of the cohort rose from 35.7% to 52%",
+      "International share of respondents rose from 35.7% to 52%",
       "About 7 points: predicted international advantage in full-time STEM",
     ],
     countUp: false,
