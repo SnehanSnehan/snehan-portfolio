@@ -11,7 +11,13 @@ const container: Variants = {
   },
 };
 
-export default function MetricChips({ metrics }: { metrics: string[] }) {
+export default function MetricChips({
+  metrics,
+  countUp,
+}: {
+  metrics: string[];
+  countUp?: boolean;
+}) {
   const shouldReduceMotion = useReducedMotionAfterHydration();
 
   if (shouldReduceMotion) {
@@ -38,7 +44,7 @@ export default function MetricChips({ metrics }: { metrics: string[] }) {
       variants={container}
     >
       {metrics.map((metric) => (
-        <CountingChip key={metric} metric={metric} />
+        <CountingChip key={metric} metric={metric} countUp={countUp} />
       ))}
     </motion.div>
   );

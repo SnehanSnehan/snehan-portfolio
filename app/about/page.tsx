@@ -4,7 +4,7 @@ import { pageMetadata } from "../lib/site";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "MSc Data Science & Analytics graduate at Maynooth University, originally from Bangalore and now based in Dublin. Skills: Python, R, SQL, Power BI, PostGIS.",
+    "MSc Data Science & Analytics graduate of Maynooth University, originally from Bangalore and now based in Dublin. Skills: Python, R, SQL, Power BI, PostGIS.",
   path: "/about",
 });
 
@@ -39,7 +39,7 @@ export default function AboutPage() {
 
       <Reveal className="mt-8 flex flex-col gap-4 text-muted">
         <p>
-          I&apos;m an MSc Data Science &amp; Analytics graduate at Maynooth
+          I&apos;m an MSc Data Science &amp; Analytics graduate of Maynooth
           University, originally from Bangalore and now based in Dublin. I
           like problems where the data is messy before it&apos;s useful —
           cleaning, modelling, and turning it into something a non-technical
@@ -54,7 +54,7 @@ export default function AboutPage() {
           explainable AI.
         </p>
         <p>
-          Alongside my studies I teach Indian classical dance, which is where
+          Outside of data work, I teach Indian classical dance, which is where
           most of my patience for repetition and detail comes from.
           I&apos;m currently job-hunting across Data Analyst, Data Scientist,
           and ML Engineer roles in Ireland — Dublin, Cork, Limerick, or

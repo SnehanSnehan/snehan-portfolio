@@ -1,10 +1,14 @@
-import { projects } from "../lib/projects";
+import { featuredSlugs, projects } from "../lib/projects";
 import ProjectCard from "./ProjectCard";
 import StagedReveal from "./StagedReveal";
 
-// Home shows the 3 strongest projects, in spec order — the first 3 entries
-// of the projects array (see PROJECT_DATA_UPDATE.md "Featured order").
-const featuredProjects = projects.slice(0, 3);
+// Chosen by name in featuredSlugs (see PROJECT_DATA_UPDATE.md "Featured order").
+// A misspelt slug fails the build instead of silently showing fewer cards.
+const featuredProjects = featuredSlugs.map((slug) => {
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) throw new Error(`Unknown featured project: ${slug}`);
+  return project;
+});
 
 export default function FeaturedProjects() {
   return (

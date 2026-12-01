@@ -21,7 +21,9 @@ export default function ProjectCard({ project }: { project: Project }) {
         <h3 className="font-display text-lg font-semibold">
           {project.title}
         </h3>
-        <p className="text-sm text-muted">{project.situation}</p>
+        <p className="text-sm text-muted">
+          {project.cardSummary ?? project.situation}
+        </p>
         <div className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <span

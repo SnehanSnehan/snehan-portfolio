@@ -9,14 +9,16 @@ The site now has **7 real projects**, all with confirmed GitHub links. The
 
 ## Featured order (Home page — 3 cards, in this order, strongest/top-left first)
 
-1. Graduate Job & Internship Tracker
-2. MSc Dissertation: Student Satisfaction in Irish Higher Education
-3. E-Commerce Customer Churn Analysis
+Chosen by name: the `featuredSlugs` list in `app/lib/projects.ts`.
 
-## Full list (`/projects` page — all 7, same order as above then the remaining 4)
+1. MSc Dissertation: Student Satisfaction in Irish Higher Education
+2. AI-Powered Job Market Intelligence & Skill Gap Analyzer
+3. Graduate Job & Internship Tracker
 
-1. Graduate Job & Internship Tracker
-2. MSc Dissertation: Student Satisfaction in Irish Higher Education
+## Full list (`/projects` page — all 7, in this order)
+
+1. MSc Dissertation: Student Satisfaction in Irish Higher Education
+2. Graduate Job & Internship Tracker
 3. E-Commerce Customer Churn Analysis
 4. AI-Powered Job Market Intelligence & Skill Gap Analyzer
 5. Tourism Infrastructure Spatial Analysis
@@ -214,18 +216,20 @@ note in Section 6 below)
 
 ## 7. MSc Dissertation: Student Satisfaction in Irish Higher Education
 
-(Listed second; see the order above.)
+(Listed first; see the order above.)
 
 **Repo:** `https://github.com/SnehanSnehan/msc-dissertation-student-satisfaction-ireland`
 **Tags:** R, Logistic regression, Ordinal regression, Survey data, Model
 diagnostics, R Markdown
 **Link label:** Dissertation and write-up → (the repo has no code yet)
 
-- **Situation:** Between 2019 and 2023 the number of international students on
-  Masters Taught programmes in Ireland grew by about 82%, from just over a third
-  of the cohort to just over half. It was not clear whether international and
-  Irish students were equally satisfied with their experience, or whether any
-  difference depended on what and how they studied.
+- **Situation:** In the StudentSurvey.ie data, the number of international
+  Masters Taught respondents grew by about 82% between 2019 and 2023, from just
+  over a third of respondents to just over half. It was not clear whether
+  international and Irish students were equally satisfied with their experience,
+  or whether any difference depended on what and how they studied.
+- **Card summary:** Do international and Irish Masters students in Ireland differ
+  in satisfaction, and does it depend on how and what they study?
 - **Task:** For my MSc dissertation at Maynooth University, find out whether
   international and Irish Masters Taught students report different overall
   satisfaction, and what explains any difference.
@@ -236,15 +240,17 @@ diagnostics, R Markdown
   across the groups I could measure. I compared candidate logistic regression
   models using AIC and likelihood ratio tests, and chose one with a three-way
   interaction between domicile, study mode and field of study. I checked it with a
-  Hosmer-Lemeshow test and ROC/AUC, repeated the analysis with ordinal logistic
-  regression, and tested how the gap changed between the two years.
-- **Result:** Domicile on its own was not related to satisfaction (p = 0.945). The
-  difference depended on study mode and field of study: among full-time STEM
-  students, international students were predicted to be about 7 percentage points
-  more satisfied than Irish students, while Business was the one field where the
-  direction reversed. In 2019, 83.0% of Irish and 77.9% of international students
-  reported positive satisfaction; by 2023 both groups were at 81.5%. Irish
-  satisfaction was stable, while international satisfaction rose significantly
+  Hosmer-Lemeshow test and ROC/AUC, checked the domicile result with ordinal
+  logistic regression, and tested how the gap changed between the two years.
+- **Result:** In the 2023 models, domicile on its own was not related to
+  satisfaction (p = 0.945). Any difference appeared to depend on study mode and
+  field of study: among full-time STEM students, international students were
+  predicted to be about 7 percentage points more satisfied than Irish students,
+  and in the observed 2023 rates Business was the only field where Irish students
+  were ahead (81.9% vs 79.5%). In 2019, 83.0% of Irish and 77.9% of international
+  students reported positive satisfaction; by 2023 both groups were at 81.5%.
+  Irish satisfaction was stable, while international satisfaction rose
+  significantly (p = 0.001 for the difference between the two groups' trends)
   after controlling for study mode and field of study. The survey cannot say why
   the gap closed. The model separates students only modestly (AUC 0.565), so it
   describes patterns rather than predicting individuals.
@@ -252,6 +258,8 @@ diagnostics, R Markdown
   satisfaction gap in 2019, none in 2023 · International share of the cohort rose
   from 35.7% to 52% · About 7 points: predicted international advantage in
   full-time STEM
+- **Chip animation:** none (`countUp: false`); the chips always show the text
+  above.
 - **Meta description:** A 5.1-point satisfaction gap between Irish and
   international Masters students in 2019 was gone by 2023, when domicile alone was
   unrelated to satisfaction.

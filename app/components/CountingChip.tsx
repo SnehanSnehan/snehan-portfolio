@@ -35,16 +35,23 @@ function parseMetric(text: string) {
   return { prefix, suffix, target, decimals, useGrouping };
 }
 
-export default function CountingChip({ metric }: { metric: string }) {
+export default function CountingChip({
+  metric,
+  countUp = true,
+}: {
+  metric: string;
+  countUp?: boolean;
+}) {
   const shouldReduceMotion = useReducedMotion();
-  const parsed = parseMetric(metric);
+  const parsed = countUp ? parseMetric(metric) : null;
   // Text shown while counting up; null until the chip first scrolls into view.
   const [animated, setAnimated] = useState<string | null>(null);
   // Both texts are rendered and CSS picks which one is seen, so the server and
   // client markup match and reduced motion shows the final text from the first
   // paint, before any JavaScript runs. Screen readers only ever get the final
   // text: the counting copy is aria-hidden, and while it is on screen the final
-  // copy is visually hidden. Without a number to count there is only one text.
+  // copy is visually hidden. With nothing to count (no number, or countUp is
+  // false) there is only the one text.
   const display = parsed ? (
     <>
       <span aria-hidden="true" className="motion-reduce:hidden">

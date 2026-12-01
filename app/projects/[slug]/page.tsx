@@ -140,7 +140,7 @@ export default async function ProjectDetailPage({
         </StagedReveal>
 
         {project.metrics.length > 0 && (
-          <MetricChips metrics={project.metrics} />
+          <MetricChips metrics={project.metrics} countUp={project.countUp} />
         )}
 
         {project.dataNote && (

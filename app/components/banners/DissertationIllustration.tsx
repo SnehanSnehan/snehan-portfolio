@@ -1,21 +1,42 @@
-// Two pairs of bars, one solid and one outlined in each: uneven on the left and
-// level on the right, echoing a gap between two student groups that closed.
+// Decorative (the banner is aria-hidden), but bar heights read as data, so they
+// are the dissertation's observed positive satisfaction rates, drawn from zero
+// at one unit per percentage point. In each pair the solid bar is Irish and the
+// outlined bar international.
+const BASE = 130;
+const PAIRS = [
+  { x: 82, irish: 83.0, international: 77.9 }, // 2019
+  { x: 244, irish: 81.5, international: 81.5 }, // 2023
+];
+
 export default function DissertationIllustration() {
   return (
     <g>
-      <g fill="var(--accent)">
-        <rect x="76" y="46" width="34" height="84" rx="3" />
-        <rect x="238" y="56" width="34" height="74" rx="3" />
-      </g>
-      <g fill="none" stroke="var(--accent)" strokeWidth="4">
-        <rect x="122" y="76" width="30" height="52" rx="3" />
-        <rect x="284" y="58" width="30" height="70" rx="3" />
-      </g>
+      {PAIRS.map((p) => (
+        <g key={p.x}>
+          <rect
+            x={p.x}
+            y={BASE - p.irish}
+            width="32"
+            height={p.irish}
+            fill="var(--accent)"
+          />
+          {/* inset by half the stroke, so the outline spans the same height */}
+          <rect
+            x={p.x + 44}
+            y={BASE - p.international + 2}
+            width="28"
+            height={p.international - 4}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="4"
+          />
+        </g>
+      ))}
       <line
         x1="52"
-        y1="130"
+        y1={BASE}
         x2="350"
-        y2="130"
+        y2={BASE}
         stroke="var(--accent)"
         strokeWidth="3"
         strokeLinecap="round"
