@@ -40,15 +40,19 @@ export default function CountingChip({ metric }: { metric: string }) {
   const parsed = parseMetric(metric);
   // Text shown while counting up; null until the chip first scrolls into view.
   const [animated, setAnimated] = useState<string | null>(null);
-  // Both texts are rendered and CSS picks one, so the server and client markup
-  // match and reduced motion shows the final text from the first paint, before
-  // any JavaScript runs. Without a number to count there is only the final text.
+  // Both texts are rendered and CSS picks which one is seen, so the server and
+  // client markup match and reduced motion shows the final text from the first
+  // paint, before any JavaScript runs. Screen readers only ever get the final
+  // text: the counting copy is aria-hidden, and while it is on screen the final
+  // copy is visually hidden. Without a number to count there is only one text.
   const display = parsed ? (
     <>
-      <span className="motion-reduce:hidden">
+      <span aria-hidden="true" className="motion-reduce:hidden">
         {animated ?? parsed.prefix + "0" + parsed.suffix}
       </span>
-      <span className="hidden motion-reduce:inline">{metric}</span>
+      <span className="sr-only select-none motion-reduce:not-sr-only motion-reduce:select-auto">
+        {metric}
+      </span>
     </>
   ) : (
     metric
