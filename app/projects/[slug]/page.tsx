@@ -87,7 +87,7 @@ export default async function ProjectDetailPage({
             rel="noopener noreferrer"
             className="-my-1 inline-block py-1 text-sm font-medium text-accent hover:opacity-80"
           >
-            Source code →
+            {project.linkLabel ?? "Source code →"}
           </a>
           {project.demoUrl && (
             <a
@@ -141,6 +141,10 @@ export default async function ProjectDetailPage({
 
         {project.metrics.length > 0 && (
           <MetricChips metrics={project.metrics} />
+        )}
+
+        {project.dataNote && (
+          <p className="font-mono text-xs text-muted">{project.dataNote}</p>
         )}
 
         {slug === "graduate-job-internship-tracker" && (

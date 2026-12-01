@@ -5,9 +5,11 @@ import JobMarketIllustration from "./JobMarketIllustration";
 import TourismIllustration from "./TourismIllustration";
 import GlobalHealthIllustration from "./GlobalHealthIllustration";
 import IronmanIllustration from "./IronmanIllustration";
+import DissertationIllustration from "./DissertationIllustration";
 
 const ILLUSTRATIONS: Record<string, ComponentType> = {
   "graduate-job-internship-tracker": GraduateTrackerIllustration,
+  "msc-dissertation-student-satisfaction": DissertationIllustration,
   "ecommerce-churn-analysis": ChurnIllustration,
   "ai-job-market-intelligence": JobMarketIllustration,
   "tourism-spatial-analysis": TourismIllustration,
