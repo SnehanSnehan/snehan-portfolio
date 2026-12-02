@@ -10,6 +10,7 @@ import TrackerArchitectureFlow from "../../components/graphics/TrackerArchitectu
 import KarnatakaMapLazy from "../../components/graphics/KarnatakaMapLazy";
 import KarnatakaTourismExplorer from "../../components/graphics/KarnatakaTourismExplorer";
 import ChurnSegmentExplorer from "../../components/graphics/ChurnSegmentExplorer";
+import DissertationGapExplorer from "../../components/graphics/DissertationGapExplorer";
 import IronmanExplorerLazy from "../../components/graphics/IronmanExplorerLazy";
 import HealthExplorerLazy from "../../components/graphics/HealthExplorerLazy";
 import JobsExplorerLazy from "../../components/graphics/JobsExplorerLazy";
@@ -249,6 +250,23 @@ export default async function ProjectDetailPage({
             </p>
             <p className="mt-3 font-mono text-xs text-muted">
               Source: customer_summary_with_segments.csv (ecommerce-churn-analysis repo)
+            </p>
+          </section>
+        )}
+
+        {slug === "msc-dissertation-student-satisfaction" && (
+          <section aria-labelledby="explore-dissertation">
+            <h2
+              id="explore-dissertation"
+              className="font-mono text-xs uppercase tracking-wide text-muted"
+            >
+              Explore the data
+            </h2>
+            <div className="mt-4">
+              <DissertationGapExplorer />
+            </div>
+            <p className="mt-3 font-mono text-xs text-muted">
+              Source: the MSc dissertation (Section 1, Figures 1 and 3, Section 5.4)
             </p>
           </section>
         )}
