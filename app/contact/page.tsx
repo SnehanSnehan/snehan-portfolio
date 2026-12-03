@@ -86,8 +86,8 @@ export default function ContactPage() {
     <main className="mx-auto w-full max-w-xl flex-1 px-6 py-16">
       <h1 className="font-display text-3xl font-semibold">Contact</h1>
       <p className="mt-2 text-muted">
-        Send a message directly from this form — nothing is stored anywhere
-        beyond delivering it to me.
+        Your message is sent through Formspree, a form service, and emailed to
+        me. I only use your details to reply to you.
       </p>
 
       <Reveal>
@@ -147,8 +147,7 @@ export default function ContactPage() {
             />
             <span>
               I understand this message is sent via Formspree (a third-party
-              form service) directly to Snehan&apos;s email — this site
-              itself does not store any data.
+              form service) and emailed to Snehan.
             </span>
           </label>
 
