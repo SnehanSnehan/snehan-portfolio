@@ -134,9 +134,10 @@ Scientist / ML Engineer roles across Ireland, + contact links
 
 - Simple form: Name, Email, Message
 - **GDPR-compliant consent checkbox — must be un-ticked by default**, with label
-  explaining no data is stored, the form only opens the user's email client
-- On submit: construct a `mailto:` link with subject/body pre-filled and redirect —
-  no backend, no data storage anywhere
+  explaining the message is sent via Formspree (a third-party form service) and
+  emailed to the site owner
+- On submit: POST the form to Formspree, which emails the message — the site itself
+  has no backend or database
 - Direct contact links (email, LinkedIn, GitHub) also shown below the form
 
 ---
