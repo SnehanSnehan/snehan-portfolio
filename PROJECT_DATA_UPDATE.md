@@ -1,7 +1,7 @@
 # Project Data Update — replaces Section 5 of PORTFOLIO_SPEC.md
 
 This document supersedes the original 3-project list in PORTFOLIO_SPEC.md Section 5.
-The site now has **7 real projects**, all with confirmed GitHub links. The
+The site now has **8 real projects**, all with confirmed GitHub links. The
 "Explainable AI for Precision Agriculture" project from the original spec has been
 **dropped** — no real repo exists for it, and it must not appear on the live site.
 
@@ -12,20 +12,24 @@ The site now has **7 real projects**, all with confirmed GitHub links. The
 Chosen by name: the `featuredSlugs` list in `app/lib/projects.ts`.
 
 1. MSc Dissertation: Student Satisfaction in Irish Higher Education
-2. AI-Powered Job Market Intelligence & Skill Gap Analyzer
+2. Irish Hospital Waiting List Dashboard (Power BI)
 3. Graduate Job & Internship Tracker
 
-## Full list (`/projects` page — all 7, in this order)
+The AI job market project is no longer featured but stays on `/projects`, and the
+About page still links to it.
+
+## Full list (`/projects` page — all 8, in this order)
 
 1. MSc Dissertation: Student Satisfaction in Irish Higher Education
-2. Graduate Job & Internship Tracker
-3. E-Commerce Customer Churn Analysis
-4. AI-Powered Job Market Intelligence & Skill Gap Analyzer
-5. Tourism Infrastructure Spatial Analysis
-6. Global Health Indicators Analysis
-7. Ironman Ireland 2022: Performance Analysis
+2. Irish Hospital Waiting List Dashboard (Power BI)
+3. Graduate Job & Internship Tracker
+4. E-Commerce Customer Churn Analysis
+5. AI-Powered Job Market Intelligence & Skill Gap Analyzer
+6. Tourism Infrastructure Spatial Analysis
+7. Global Health Indicators Analysis
+8. Ironman Ireland 2022: Performance Analysis
 
-Each of the 7 needs its own detail page at `/projects/[slug]`, same pattern as
+Each of the 8 needs its own detail page at `/projects/[slug]`, same pattern as
 before (full STAR case study, Action-weighted).
 
 ---
@@ -265,6 +269,82 @@ diagnostics, R Markdown
   unrelated to satisfaction.
 - **Data note:** The survey data is licensed from ISSDA and is not included; the
   findings are my own analysis.
+
+---
+
+## 8. Irish Hospital Waiting List Dashboard (Power BI)
+
+(Listed second; see the order above. Individual project, December 2026.)
+
+**Repo:** `https://github.com/SnehanSnehan/ntpf-waiting-list-dashboard`
+**Slug:** `ntpf-waiting-list-dashboard`
+**Tags:** Power BI, Power Query, DAX, Data Modelling, Star Schema
+
+- **Situation:** The National Treatment Purchase Fund (NTPF) publishes a monthly
+  snapshot of everyone on Ireland's inpatient and day-case waiting list, by
+  hospital, specialty, age group and time waited. The brief came from Priya Nair,
+  a performance manager. She is a fictional persona I wrote to define the brief:
+  each month she needs to see how many people are waiting, how long they have
+  waited, which specialties and hospitals hold the longest waits, and whether
+  things are getting better, so she can decide what to raise at the monthly
+  performance meeting.
+- **Card summary:** How many people are on Ireland's hospital waiting list, how
+  long have they waited, and where are the longest waits? A monthly Power BI
+  report on NTPF open data.
+- **Task:** An individual project (December 2026): build a two-page Power BI
+  report she can check each month, around four KPIs I locked before building:
+  people waiting, the share waiting over 18 months, the change against the same
+  month a year earlier, and the longest-wait specialty, ranked only among
+  specialties with 500 or more people because very small lists give unstable
+  percentages.
+- **Action:** In Power Query I combined the yearly CSV files, converted counts
+  that arrived as text with commas into whole numbers, parsed the dd/mm/yyyy dates
+  with the English (Ireland) locale, and unpivoted the four time-band columns into
+  rows. I modelled the data as a star schema: two fact tables (people waiting by
+  hospital and by specialty) sharing date, hospital, specialty, time-band and
+  age-group dimensions. All DAX measures live in one Key Measures table and follow
+  one snapshot rule: a patient waiting from January to March appears in all three
+  monthly snapshots, so a period uses its latest snapshot and months are never
+  added together. I locked the design from a mockup before building: 1280 x 720
+  pages, a left filter panel, four KPI cards and one accent colour kept for long
+  waits. Where the real data did not match the mockup I made the smallest changes:
+  the time bands became 0-6, 6-12, 12-18 and 18+ months, individual hospitals
+  replaced hospital groups because the data has no group field, and I added an
+  Adult/Child slicer because the data splits adults and children.
+- **Result:** In the 26 November 2026 snapshot, 116,162 people were waiting, 10.8%
+  more than a year earlier (104,846). 10,137 of them (8.7%) had waited over 18
+  months, against 8,431 (8.0%) a year earlier, a rise of 0.7 points. Since January
+  2024 the list has grown 34.6% (from 86,296) and the number waiting over 18 months
+  46.3% (from 6,930). Among specialties with 500 or more people, Neurosurgery has
+  the highest share waiting over 18 months (33.9%, 313 of 924), followed by
+  Gastro-Intestinal Surgery (30.9%, 386 of 1,249), and Galway University Hospitals
+  has the most people waiting over 18 months (2,343). My recommendation:
+  operations and specialty leads review Neurosurgery and Galway University
+  Hospitals first, to see what is driving the long waits. Limitations: the data
+  has no combined hospital-by-specialty view and no hospital group, so when a
+  specialty is picked the headline figures still cover all hospitals; totals are
+  the sum of the four time bands and differ slightly from NTPF's published totals
+  because of disclosure control (116,162 against 116,152 in November 2026); and
+  the report is a Power BI Desktop file, not a hosted live report.
+- **Metrics:** 116,162 people waiting (November 2026) · 8.7% waiting over 18
+  months, up 0.7 points · +10.8% on a year earlier · Neurosurgery: 33.9% waiting
+  over 18 months
+- **Meta description:** In November 2026, 116,162 people were on Ireland's
+  inpatient and day-case waiting list and 8.7% had waited over 18 months. A Power
+  BI report on NTPF data.
+- **Data note:** Data: National Treatment Purchase Fund (NTPF) open data, January
+  2024 to November 2026, reused under the Re-use of Public Sector Information
+  Regulations.
+- **Do not state** a count of hospitals or specialties: names change between
+  years, so the repo docs and the raw files disagree.
+- **Screenshots** (section "The report"): `public/projects/ntpf-waiting-list-dashboard/`
+  `overview.jpg` and `specialty-and-hospital.jpg`, copied from `docs/screenshots`
+  in the repo and labelled "Power BI report, page 1 / page 2".
+- **Graphic:** `NtpfLongWaitExplorer` ("Long waits grew faster than the list").
+  Every figure comes from `app/lib/ntpfData.ts`, generated from the repo's
+  `data/raw` CSVs by `node scripts/generate-ntpf-data.mjs <path to data/raw>`.
+  Re-run the script rather than editing the numbers by hand. Caption: Latest
+  snapshot in each month, sum of the four time bands. NTPF open data.
 
 ---
 

@@ -25,7 +25,7 @@ export type Project = {
 // The Home page's featured cards, by slug and in display order.
 export const featuredSlugs = [
   "msc-dissertation-student-satisfaction",
-  "ai-job-market-intelligence",
+  "ntpf-waiting-list-dashboard",
   "graduate-job-internship-tracker",
 ];
 
@@ -64,6 +64,31 @@ export const projects: Project[] = [
       "About 7 points: predicted international advantage in full-time STEM",
     ],
     countUp: false,
+  },
+  {
+    slug: "ntpf-waiting-list-dashboard",
+    title: "Irish Hospital Waiting List Dashboard (Power BI)",
+    tags: ["Power BI", "Power Query", "DAX", "Data Modelling", "Star Schema"],
+    githubUrl: "https://github.com/SnehanSnehan/ntpf-waiting-list-dashboard",
+    dataNote:
+      "Data: National Treatment Purchase Fund (NTPF) open data, January 2024 to November 2026, reused under the Re-use of Public Sector Information Regulations.",
+    metaDescription:
+      "In November 2026, 116,162 people were on Ireland's inpatient and day-case waiting list and 8.7% had waited over 18 months. A Power BI report on NTPF data.",
+    situation:
+      "The National Treatment Purchase Fund (NTPF) publishes a monthly snapshot of everyone on Ireland's inpatient and day-case waiting list, by hospital, specialty, age group and time waited. The brief came from Priya Nair, a performance manager. She is a fictional persona I wrote to define the brief: each month she needs to see how many people are waiting, how long they have waited, which specialties and hospitals hold the longest waits, and whether things are getting better, so she can decide what to raise at the monthly performance meeting.",
+    cardSummary:
+      "How many people are on Ireland's hospital waiting list, how long have they waited, and where are the longest waits? A monthly Power BI report on NTPF open data.",
+    task: "An individual project (December 2026): build a two-page Power BI report she can check each month, around four KPIs I locked before building: people waiting, the share waiting over 18 months, the change against the same month a year earlier, and the longest-wait specialty, ranked only among specialties with 500 or more people because very small lists give unstable percentages.",
+    action:
+      "In Power Query I combined the yearly CSV files, converted counts that arrived as text with commas into whole numbers, parsed the dd/mm/yyyy dates with the English (Ireland) locale, and unpivoted the four time-band columns into rows. I modelled the data as a star schema: two fact tables (people waiting by hospital and by specialty) sharing date, hospital, specialty, time-band and age-group dimensions. All DAX measures live in one Key Measures table and follow one snapshot rule: a patient waiting from January to March appears in all three monthly snapshots, so a period uses its latest snapshot and months are never added together. I locked the design from a mockup before building: 1280 x 720 pages, a left filter panel, four KPI cards and one accent colour kept for long waits. Where the real data did not match the mockup I made the smallest changes: the time bands became 0-6, 6-12, 12-18 and 18+ months, individual hospitals replaced hospital groups because the data has no group field, and I added an Adult/Child slicer because the data splits adults and children.",
+    result:
+      "In the 26 November 2026 snapshot, 116,162 people were waiting, 10.8% more than a year earlier (104,846). 10,137 of them (8.7%) had waited over 18 months, against 8,431 (8.0%) a year earlier, a rise of 0.7 points. Since January 2024 the list has grown 34.6% (from 86,296) and the number waiting over 18 months 46.3% (from 6,930). Among specialties with 500 or more people, Neurosurgery has the highest share waiting over 18 months (33.9%, 313 of 924), followed by Gastro-Intestinal Surgery (30.9%, 386 of 1,249), and Galway University Hospitals has the most people waiting over 18 months (2,343). My recommendation: operations and specialty leads review Neurosurgery and Galway University Hospitals first, to see what is driving the long waits. Limitations: the data has no combined hospital-by-specialty view and no hospital group, so when a specialty is picked the headline figures still cover all hospitals; totals are the sum of the four time bands and differ slightly from NTPF's published totals because of disclosure control (116,162 against 116,152 in November 2026); and the report is a Power BI Desktop file, not a hosted live report.",
+    metrics: [
+      "116,162 people waiting (November 2026)",
+      "8.7% waiting over 18 months, up 0.7 points",
+      "+10.8% on a year earlier",
+      "Neurosurgery: 33.9% waiting over 18 months",
+    ],
   },
   {
     slug: "graduate-job-internship-tracker",

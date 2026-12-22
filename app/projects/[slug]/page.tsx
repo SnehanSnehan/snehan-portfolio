@@ -11,6 +11,8 @@ import KarnatakaMapLazy from "../../components/graphics/KarnatakaMapLazy";
 import KarnatakaTourismExplorer from "../../components/graphics/KarnatakaTourismExplorer";
 import ChurnSegmentExplorer from "../../components/graphics/ChurnSegmentExplorer";
 import DissertationGapExplorer from "../../components/graphics/DissertationGapExplorer";
+import NtpfLongWaitExplorer from "../../components/graphics/NtpfLongWaitExplorer";
+import NtpfReportScreenshots from "../../components/NtpfReportScreenshots";
 import IronmanExplorerLazy from "../../components/graphics/IronmanExplorerLazy";
 import HealthExplorerLazy from "../../components/graphics/HealthExplorerLazy";
 import JobsExplorerLazy from "../../components/graphics/JobsExplorerLazy";
@@ -252,6 +254,36 @@ export default async function ProjectDetailPage({
               Source: customer_summary_with_segments.csv (ecommerce-churn-analysis repo)
             </p>
           </section>
+        )}
+
+        {slug === "ntpf-waiting-list-dashboard" && (
+          <>
+            <section aria-labelledby="ntpf-report">
+              <h2
+                id="ntpf-report"
+                className="font-mono text-xs uppercase tracking-wide text-muted"
+              >
+                The report
+              </h2>
+              <div className="mt-4">
+                <NtpfReportScreenshots />
+              </div>
+            </section>
+            <section aria-labelledby="explore-ntpf">
+              <h2
+                id="explore-ntpf"
+                className="font-mono text-xs uppercase tracking-wide text-muted"
+              >
+                Explore the data
+              </h2>
+              <div className="mt-4">
+                <NtpfLongWaitExplorer />
+              </div>
+              <p className="mt-3 font-mono text-xs text-muted">
+                Latest snapshot in each month, sum of the four time bands. NTPF open data.
+              </p>
+            </section>
+          </>
         )}
 
         {slug === "msc-dissertation-student-satisfaction" && (

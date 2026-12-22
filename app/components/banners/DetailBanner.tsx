@@ -5,9 +5,11 @@ import JobMarketIllustrationLarge from "./JobMarketIllustrationLarge";
 import TourismIllustrationLarge from "./TourismIllustrationLarge";
 import GlobalHealthIllustrationLarge from "./GlobalHealthIllustrationLarge";
 import IronmanIllustrationLarge from "./IronmanIllustrationLarge";
+import NtpfIllustrationLarge from "./NtpfIllustrationLarge";
 
 const ILLUSTRATIONS: Record<string, ComponentType> = {
   "graduate-job-internship-tracker": GraduateTrackerIllustrationLarge,
+  "ntpf-waiting-list-dashboard": NtpfIllustrationLarge,
   "ecommerce-churn-analysis": ChurnIllustrationLarge,
   "ai-job-market-intelligence": JobMarketIllustrationLarge,
   "tourism-spatial-analysis": TourismIllustrationLarge,

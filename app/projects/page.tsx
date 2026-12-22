@@ -6,7 +6,7 @@ import { pageMetadata } from "../lib/site";
 export const metadata = pageMetadata({
   title: "Projects",
   description:
-    "7 projects, each a full STAR case study: dissertation, job tracker, churn, job market, tourism spatial analysis, global health and Ironman.",
+    "8 projects, each a full STAR case study: dissertation, waiting-list dashboard, job tracker, churn, job market, spatial tourism, global health and Ironman.",
   path: "/projects",
 });
 
@@ -16,7 +16,7 @@ export default function ProjectsPage() {
       <StagedReveal>
         <h1 className="font-display text-3xl font-semibold">Projects</h1>
         <p className="mt-2 text-muted">
-          7 projects — click through to a full STAR case study for each.
+          {projects.length} projects — click through to a full STAR case study for each.
         </p>
       </StagedReveal>
 
