@@ -3,7 +3,15 @@ import type { Project } from "../lib/projects";
 import CardPattern from "./patterns";
 import CardBanner, { hasBanner } from "./banners/CardBanner";
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({
+  project,
+  headingLevel: Heading = "h3",
+}: {
+  project: Project;
+  // h3 where the cards sit under a section heading (Home), h2 directly under
+  // the page's h1 (Projects).
+  headingLevel?: "h2" | "h3";
+}) {
   const showBanner = hasBanner(project.slug);
 
   return (
@@ -18,9 +26,9 @@ export default function ProjectCard({ project }: { project: Project }) {
       )}
 
       <div className="flex flex-1 flex-col gap-3 p-6">
-        <h3 className="font-display text-lg font-semibold">
+        <Heading className="font-display text-lg font-semibold">
           {project.title}
-        </h3>
+        </Heading>
         <p className="text-sm text-muted">
           {project.cardSummary ?? project.situation}
         </p>

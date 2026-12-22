@@ -27,7 +27,7 @@ export default function ProjectsPage() {
             delay={(i % 3) * 0.1}
             direction={i % 2 === 0 ? "left" : "right"}
           >
-            <ProjectCard project={project} />
+            <ProjectCard project={project} headingLevel="h2" />
           </StagedReveal>
         ))}
       </div>
