@@ -57,7 +57,7 @@ export default function ContactPage() {
         <Reveal className="mt-12 flex flex-wrap gap-6 border-t border-border pt-8 text-sm">
           <a
             href={`mailto:${EMAIL}`}
-            className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
+            className="tap-target -my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
           >
             Email
           </a>
@@ -65,7 +65,7 @@ export default function ContactPage() {
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
+            className="tap-target -my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
           >
             GitHub
           </a>
@@ -73,7 +73,7 @@ export default function ContactPage() {
             href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
+            className="tap-target -my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
           >
             LinkedIn
           </a>
@@ -103,7 +103,7 @@ export default function ContactPage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="rounded-md border border-border bg-surface px-3 py-2 text-foreground outline-none focus:border-accent"
+              className="min-h-11 rounded-md border border-border bg-surface px-3 py-2 text-foreground outline-none focus:border-accent"
             />
           </div>
 
@@ -118,7 +118,7 @@ export default function ContactPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="rounded-md border border-border bg-surface px-3 py-2 text-foreground outline-none focus:border-accent"
+              className="min-h-11 rounded-md border border-border bg-surface px-3 py-2 text-foreground outline-none focus:border-accent"
             />
           </div>
 
@@ -137,7 +137,9 @@ export default function ContactPage() {
             />
           </div>
 
-          <label className="flex min-h-6 items-start gap-2 text-sm text-muted">
+          {/* The padding with an equal negative margin makes the whole label at
+              least 44px to tap (it toggles the checkbox) without moving anything. */}
+          <label className="-my-1 flex min-h-6 items-start gap-2 py-1 text-sm text-muted">
             <input
               type="checkbox"
               required
@@ -168,7 +170,7 @@ export default function ContactPage() {
           <Magnetic className="mt-2 self-start">
             <button
               type="submit"
-              className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="tap-target rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-50"
               disabled={!consent || status === "submitting"}
             >
               {status === "submitting" ? "Sending…" : "Send message"}
@@ -180,7 +182,7 @@ export default function ContactPage() {
       <Reveal className="mt-12 flex flex-wrap gap-6 border-t border-border pt-8 text-sm">
         <a
           href={`mailto:${EMAIL}`}
-          className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
+          className="tap-target -my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
         >
           Email
         </a>
@@ -188,7 +190,7 @@ export default function ContactPage() {
           href={GITHUB_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
+          className="tap-target -my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
         >
           GitHub
         </a>
@@ -196,7 +198,7 @@ export default function ContactPage() {
           href={LINKEDIN_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="-my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
+          className="tap-target -my-1 inline-block py-1 text-muted transition-colors hover:text-foreground"
         >
           LinkedIn
         </a>

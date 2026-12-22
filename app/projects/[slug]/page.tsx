@@ -56,7 +56,7 @@ export default async function ProjectDetailPage({
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
       <Link
         href="/projects"
-        className="-my-1 inline-block py-1 text-sm text-muted transition-colors hover:text-foreground"
+        className="tap-target -my-1 inline-block py-1 text-sm text-muted transition-colors hover:text-foreground"
       >
         ← Back to all projects
       </Link>
@@ -88,7 +88,7 @@ export default async function ProjectDetailPage({
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="-my-1 inline-block py-1 text-sm font-medium text-accent hover:opacity-80"
+            className="tap-target -my-1 inline-block py-1 text-sm font-medium text-accent hover:opacity-80"
           >
             {project.linkLabel ?? "Source code →"}
           </a>
@@ -306,7 +306,7 @@ export default async function ProjectDetailPage({
 
       <Link
         href="/projects"
-        className="-mb-1 mt-9 inline-block py-1 text-sm text-muted transition-colors hover:text-foreground"
+        className="tap-target -mb-1 mt-9 inline-block py-1 text-sm text-muted transition-colors hover:text-foreground"
       >
         ← Back to all projects
       </Link>
