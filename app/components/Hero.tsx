@@ -40,16 +40,22 @@ export default function Hero() {
           <Magnetic>
             <Link
               href="/projects"
-              className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+              className="tap-target rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
             >
               View projects
             </Link>
           </Magnetic>
+          {/*
+            These two get their 44px tap area from padding, not from tap-target:
+            positioning them would lift them above the spotlight overlay and change
+            how they are drawn. The padding is dropped on keyboard focus so the
+            focus ring stays tight around the text.
+          */}
           <a
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-muted transition-colors hover:text-foreground"
+            className="-my-3 py-3 text-sm text-muted transition-colors hover:text-foreground focus-visible:my-0 focus-visible:py-0"
           >
             GitHub
           </a>
@@ -57,7 +63,7 @@ export default function Hero() {
             href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-muted transition-colors hover:text-foreground"
+            className="-my-3 py-3 text-sm text-muted transition-colors hover:text-foreground focus-visible:my-0 focus-visible:py-0"
           >
             LinkedIn
           </a>

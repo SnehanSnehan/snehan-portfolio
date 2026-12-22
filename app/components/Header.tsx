@@ -14,7 +14,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
         <Link
           href="/"
-          className="-my-1 inline-block py-1 font-display text-2xl font-semibold tracking-tight"
+          className="tap-target [--tap-shift:-2px] -my-1 inline-block py-1 font-display text-2xl font-semibold tracking-tight"
         >
           Snehan
         </Link>
@@ -24,7 +24,7 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="-my-1 inline-block py-1 text-sm text-muted transition-colors hover:text-foreground"
+              className="tap-target -my-1 inline-block py-1 text-sm text-muted transition-colors hover:text-foreground"
             >
               {link.label}
             </Link>
@@ -34,7 +34,7 @@ export default function Header() {
         <Magnetic>
           <Link
             href="/contact"
-            className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
+            className="tap-target max-sm:[--tap-shift:6px] rounded-md bg-accent px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
           >
             Get in touch
           </Link>

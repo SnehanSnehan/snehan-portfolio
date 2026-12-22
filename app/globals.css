@@ -27,6 +27,28 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
+/*
+ * A 44px-tall tap area around a small link. It is an absolutely positioned
+ * overlay, so nothing visible moves or changes size. --tap-shift moves the area
+ * up or down where a neighbouring link is closer than 44px, centre to centre.
+ */
+@utility tap-target {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(50% - 1.375rem + var(--tap-shift, 0px));
+    height: 2.75rem;
+  }
+
+  /* Otherwise the keyboard focus ring is drawn around the overlay too. */
+  &:focus-visible::after {
+    display: none;
+  }
+}
+
 /* Animated gradient border, exclusive to the 3 featured project cards on Home. */
 .featured-glow-border {
   position: relative;
