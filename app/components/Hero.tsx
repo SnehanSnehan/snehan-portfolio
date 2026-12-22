@@ -30,7 +30,7 @@ export default function Hero() {
 
         <p className="max-w-md text-muted">
           MSc Data Science &amp; Analytics. I turn messy, real-world data — job
-          postings, tourism GPS records, crop imagery — into models and
+          postings, survey responses, tourism facilities — into models and
           dashboards people can actually act on.
         </p>
 
