@@ -4,28 +4,33 @@ import { pageMetadata } from "../lib/site";
 export const metadata = pageMetadata({
   title: "Achievements & Hobbies",
   description:
-    "Volunteering, certifications and hobbies, including the Oracle Cloud Infrastructure 2025 Certified Data Science Professional and Indian classical dance.",
+    "Volunteering, certifications and hobbies, including the Oracle Cloud Infrastructure 2025 Certified Data Science Professional and dance choreography.",
   path: "/achievements",
 });
 
+// Most recent first. An entry without a description shows its role and dates only.
 const VOLUNTEERING = [
+  {
+    role: "International Student Ambassador, Maynooth University",
+    dates: "2025–Present",
+  },
   {
     role: "Secretary, Kalarava Cultural Club",
     dates: "2023–2025",
     description:
-      "Organized major cultural events for colleges, coordinated volunteers, timings, stage, and logistics, and introduced new formats to increase participation.",
-  },
-  {
-    role: "Coordinator, Technical & Academic Events",
-    dates: "2022",
-    description:
-      "Arranged coding contests, hackathons, and workshops; organized IEEE events with faculty and student teams; prepared reports and handled event documentation.",
+      "Led the planning and execution of college cultural events, including Kannada Rajyotsava celebrations and dance, music and drama competitions. Coordinated a team of volunteers for logistics, schedules and stage setups, introduced new competition and interactive formats to raise participation, and managed communications, promotions and feedback.",
   },
   {
     role: "Content & Media Volunteer",
     dates: "2023",
     description:
-      "Developed content for college event promotions, coordinated choreography, videos, and social media content.",
+      "Choreographed dance performances and produced YouTube content for college events. Managed photography, videography and social media promotion for club activities, and supported digital campaigns announcing events.",
+  },
+  {
+    role: "Coordinator, Technical & Academic Events",
+    dates: "2022",
+    description:
+      "Organised coding competitions, hackathons and workshops, coordinating participants, judges and technical requirements. Assisted in hosting national-level conferences and IEEE student chapter events, and maintained event documentation, schedules and post-event reports.",
   },
 ];
 
@@ -58,7 +63,9 @@ const CERTIFICATIONS = [
 ];
 
 const HOBBIES = [
-  "Teaches Indian classical dance",
+  "Dance performer and choreographer (hip hop, western and Bollywood)",
+  "Cricket",
+  "Tchoukball (national level)",
   "Group travel planning",
   "Building side projects",
 ];
@@ -85,7 +92,9 @@ export default function AchievementsPage() {
                   {item.dates}
                 </span>
               </div>
-              <p className="mt-2 text-sm text-muted">{item.description}</p>
+              {item.description && (
+                <p className="mt-2 text-sm text-muted">{item.description}</p>
+              )}
             </div>
           </Reveal>
         ))}
