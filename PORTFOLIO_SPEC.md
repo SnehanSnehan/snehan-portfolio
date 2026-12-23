@@ -72,6 +72,7 @@ Shared layout: persistent header (logo + nav links + "Get in touch" CTA) and foo
 - Featured project cards: tilt towards the mouse, and their drawings play on hover
   and once on first view
 - About photo: data points form the portrait once when the page opens (Portrait.tsx)
+- Achievements page: volunteering is a vertical timeline whose amber line draws as the page scrolls (Timeline.tsx). Design locked
 - Elsewhere: subtle fade/slide-in on scroll only
 
 ### Design constraints carried from research

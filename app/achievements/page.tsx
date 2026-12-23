@@ -1,4 +1,5 @@
 import Reveal from "../components/Reveal";
+import Timeline from "../components/Timeline";
 import { pageMetadata } from "../lib/site";
 
 export const metadata = pageMetadata({
@@ -80,25 +81,7 @@ export default function AchievementsPage() {
       <h2 className="mt-12 font-display text-2xl font-semibold">
         Volunteering
       </h2>
-      <div className="mt-6 flex flex-col gap-4">
-        {VOLUNTEERING.map((item, i) => (
-          <Reveal key={item.role} delay={i * 0.1}>
-            <div className="rounded-lg border border-border bg-surface p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-base font-semibold">
-                  {item.role}
-                </h3>
-                <span className="font-mono text-xs text-muted">
-                  {item.dates}
-                </span>
-              </div>
-              {item.description && (
-                <p className="mt-2 text-sm text-muted">{item.description}</p>
-              )}
-            </div>
-          </Reveal>
-        ))}
-      </div>
+      <Timeline entries={VOLUNTEERING} />
 
       <h2 className="mt-12 font-display text-2xl font-semibold">
         Certifications
