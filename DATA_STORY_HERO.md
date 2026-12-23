@@ -8,23 +8,24 @@
 
 ### For Snehan
 1. Save this file in the portfolio folder, next to `PORTFOLIO_SPEC.md`, with the name `DATA_STORY_HERO.md`.
-2. Upload the same file to the main portfolio chat.
+2. Upload the same file to the main portfolio chat. If you uploaded an older copy before, tell the chat to use this one instead.
 3. Do one step at a time, and only move on when its checkpoint passes.
 
 ### For the main portfolio chat
-- Your job is to guide Snehan through the six steps in section 5, one step per message.
+- Your job is to guide Snehan through the seven steps in section 5, one step per message.
 - For each step, give Snehan a short prompt to paste into Claude Code. **Do not copy the code into that prompt.** Tell Claude Code to read it from the file, for example: *"Read DATA_STORY_HERO.md in this folder. Do Step 1 only, then stop at the checkpoint."*
+- **If Snehan already started with an older copy of this file:** Steps 1 to 4 have not changed, so keep that work and continue. The new part is Step 5 (the signature). The old Steps 5 and 6 are now Steps 6 and 7.
 - Explain each step in plain English. Snehan is a data scientist and newer to React and Next.js.
 
 ### For Claude Code
 - Follow `CLAUDE.md` as usual: one step, one checkpoint, then wait for Snehan.
 - The code in this file is finished and tested. **Copy it exactly. Do not rewrite, shorten or "improve" it.**
 - If a file you are about to replace has changed since commit `318d2f6`, keep the newer content and merge this change into it. Show Snehan what you merged.
-- Snehan has seen a preview of this design and approved it. It changes two parts of `PORTFOLIO_SPEC.md` (Signature visual, and Motion). Step 5 updates the spec, so do not stop to ask about that.
+- Snehan has seen a preview of this design and approved it. It changes two parts of `PORTFOLIO_SPEC.md` (Signature visual, and Motion). Step 6 updates the spec, so do not stop to ask about that.
 
 ## 2. What we are building
 
-The layout, colours, fonts and text stay the same. Only the effects change.
+The page layout, colours, fonts and wording stay the same. Only the effects change. The one size difference: the small "Snehan" above the headline becomes a signature about 45px taller, so everything below it moves down a little.
 
 **Hero animation.** Glowing amber particles (3,000 on desktop, 1,500 on phones) fly in and spell the headline. Then they move to the right side and play the five steps of a data science project, in a loop:
 
@@ -36,7 +37,9 @@ The layout, colours, fonts and text stay the same. Only the effects change.
 | 4. Training | Training: a model learns from its errors | A ball rolls down an error surface (gradient descent) |
 | 5. Predicting | Predicting: fitting a regression model | A sheet swings until it fits the data points |
 
-**Controls.** Five small dots jump to a step, and a pause button stops the movement.
+**Signature.** Above the headline, a small noisy line chart draws itself, then bends into "Snehan" in handwriting. After that a light runs along the name every four seconds. It starts about 1.7 seconds after the page opens, when the headline is done.
+
+**Controls.** Five small dots jump to a step. One pause button stops the particles and the signature together.
 
 **Skill tags.** Pointing at, tapping or tabbing to a tag (Python, SQL, Power BI and so on) makes the particles spell that word in 3D.
 
@@ -46,11 +49,12 @@ The layout, colours, fonts and text stay the same. Only the effects change.
 
 - Particles stay inside the hero. They never follow the mouse, never fly to the project cards and never react to scrolling. They only react when the pointer is over the graphic itself.
 - The animation is about data science only. Do not add a globe, dancer, clock, name box, neural network or project-specific shapes.
+- The signature is the only name animation. It stays above the headline, at 270 x 72 pixels, and it is not repeated in the header or footer.
 - Do not change the text, layout, colours, fonts, header, footer or any other page.
 - No new packages. This work removes three packages and adds none.
 - It is a plain 2D canvas. Do not switch it to WebGL or three.js: the old hero was blank in browsers without WebGL.
-- With reduced motion turned on, nothing moves: visitors see one finished picture, and the dots and tags still work.
-- The headline is a real `<h1>` in the HTML, so it works without JavaScript and for search engines.
+- With reduced motion turned on, nothing moves: visitors see one finished picture and the finished signature, and the dots and tags still work.
+- The headline is a real `<h1>` in the HTML, so it works without JavaScript and for search engines. The name is also real text in the HTML, hidden visually, for screen readers.
 
 ## 4. Files
 
@@ -58,9 +62,11 @@ The layout, colours, fonts and text stay the same. Only the effects change.
 |---|---|
 | Add | `app/lib/particles/scenes.ts` |
 | Add | `app/lib/particles/stage.ts` |
-| Add | `app/components/ParticleFrame.tsx` |
+| Add, then edit in Step 5 | `app/components/ParticleFrame.tsx` |
 | Add | `app/components/TiltCard.tsx` |
-| Replace | `app/components/Hero.tsx` |
+| Add | `app/lib/signature.ts` |
+| Add | `app/components/SignatureName.tsx` |
+| Replace, then edit in Step 5 | `app/components/Hero.tsx` |
 | Replace | `app/components/TechStackTags.tsx` |
 | Replace | `app/components/FeaturedProjects.tsx` |
 | Replace | `app/components/banners/DissertationIllustration.tsx` |
@@ -1778,7 +1784,455 @@ npm install
 
 ---
 
-### Step 5: Update the written spec
+### Step 5: Turn the name into a signature
+
+*Subagent: design-system-builder*
+
+`signature.ts` holds the letter shapes and the drawing code. `SignatureName.tsx` puts it on the page.
+
+**File: `app/lib/signature.ts`**
+
+```ts
+// Draws "Snehan" as one line: a noisy line chart first, which then bends into handwriting.
+// The letter shapes come from EMS Allure (based on Allura, SIL Open Font License).
+
+type Pair = [number, number];
+/** x, y, and whether the pen is lifted here (between two letters). */
+type InkPoint = { x: number; y: number; lifted: boolean };
+
+/** Size on the page, in pixels. The <canvas> in SignatureName.tsx uses the same size. */
+export const SIGNATURE_WIDTH = 270;
+export const SIGNATURE_HEIGHT = 72;
+/** The moment the name is finished, before the light first runs along it. */
+export const SIGNATURE_DONE = 3.4;
+
+const DOTS = 640;
+const CHART_POINTS = 41;
+const LINE = 2.3;
+const LEFT = SIGNATURE_HEIGHT * 0.06;
+const LIGHT_LENGTH = 90;
+// --accent, and a paler version of it for highlights
+const AMBER = "232,163,61";
+const PALE = "255,226,170";
+
+const LETTERS: Pair[][] = [
+  // S
+  [
+    [83, 17], [86.5, 11.9], [86.5, 6.2], [79.6, 1.1], [61.7, 3.4], [40.8, 10.1],
+    [30.7, 19.7], [30.3, 28.7], [42.3, 34.5], [61.3, 40.3], [73.7, 46.9], [78.7, 54.3],
+    [78, 60.8], [73.7, 67.5], [62.1, 76.4], [43.5, 84.2], [18.2, 89.2], [5.4, 87.3],
+    [1.2, 82.6], [0, 72.5], [4.3, 63.5], [12.1, 57], [20.9, 52.3], [33.8, 48.5],
+  ],
+  // n
+  [
+    [102.8, 48], [89.7, 85.3], [107.2, 65.5], [118, 53.9], [125.7, 49.3], [131.5, 46.9],
+    [133.1, 50], [125.4, 64.4], [120.3, 76], [120.7, 82.6], [125, 86.5], [132.3, 85.3],
+    [140, 79.9], [147.8, 72.2], [152.1, 65.9],
+  ],
+  // e
+  [
+    [164.2, 67.5], [174.3, 62.4], [182.8, 57.8], [187.1, 50.7], [185.5, 45.3],
+    [178.2, 44.6], [163.8, 53.1], [158, 57.4], [151.8, 64.8], [147.9, 71.3], [147.1, 77.6],
+    [149.8, 83], [159.9, 87.3], [177, 83], [182.4, 78.3], [190.2, 71.8], [194.8, 65.9],
+  ],
+  // h
+  [
+    [194.8, 65.9], [212.6, 49.6], [240.9, 29.1], [253.7, 13.9], [256.4, 2], [247.2, 0],
+    [238.6, 6.9], [230.1, 16.3], [220.8, 32.1], [211.1, 50.4], [200.2, 84.5],
+    [212.2, 70.2], [222.3, 57.4], [234, 49.6], [239, 47.3], [241.8, 50], [240.5, 56.3],
+    [234.4, 65.9], [230.8, 79.1], [233.6, 86.1], [241.8, 86.1], [249.5, 80.7], [258, 72.5],
+    [263.8, 65.9],
+  ],
+  // a
+  [
+    [328.7, 65.9], [324, 72.2], [317.7, 78.7], [308.5, 84.5], [301.1, 86.1], [297.7, 80.7],
+    [299.1, 70.9], [304.2, 54.7], [301.9, 58.5], [289.4, 70.6], [276.3, 81.4],
+    [265.4, 86.1], [260, 80.3], [260.8, 69.5], [272, 56.3], [286, 47.7], [296.1, 44.6],
+    [306.2, 44.6], [307.6, 46.2],
+  ],
+  // n
+  [
+    [350.7, 48], [337.6, 85.3], [355.1, 65.5], [365.9, 53.9], [373.6, 49.3], [379.4, 46.9],
+    [381, 50], [373.3, 64.4], [368.2, 76], [368.6, 82.6], [372.9, 86.5], [380.2, 85.3],
+    [387.9, 79.9], [395.7, 72.2], [400, 65.9],
+  ],
+];
+
+const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const ease = (t: number) => {
+  const u = clamp(t, 0, 1);
+  return u * u * (3 - 2 * u);
+};
+
+/** Rounds off the corners between the points (a Catmull-Rom curve). */
+function smooth(points: Pair[], detail = 5): Pair[] {
+  const curve: Pair[] = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[Math.max(0, i - 1)];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[Math.min(points.length - 1, i + 2)];
+    const at = (axis: 0 | 1, t: number) =>
+      0.5 *
+      (2 * p1[axis] +
+        (p2[axis] - p0[axis]) * t +
+        (2 * p0[axis] - 5 * p1[axis] + 4 * p2[axis] - p3[axis]) * t * t +
+        (3 * p1[axis] - p0[axis] - 3 * p2[axis] + p3[axis]) * t * t * t);
+    for (let k = 0; k < detail; k++) curve.push([at(0, k / detail), at(1, k / detail)]);
+  }
+  curve.push(points[points.length - 1]);
+  return curve;
+}
+
+/** The finished name as evenly spaced dots, and how wide it is. */
+function writeName(): { ink: InkPoint[]; width: number } {
+  const letters = LETTERS.map((letter) => smooth(letter));
+  const all = letters.flat();
+  const right = Math.max(...all.map(([x]) => x));
+  const bottom = Math.max(...all.map(([, y]) => y));
+  const scale = Math.min((SIGNATURE_WIDTH * 0.9) / right, (SIGNATURE_HEIGHT * 0.8) / bottom);
+  const top = (SIGNATURE_HEIGHT - bottom * scale) / 2;
+
+  let length = 0;
+  const path: (InkPoint & { at: number })[] = [];
+  letters.forEach((letter, l) =>
+    letter.forEach(([px, py], i) => {
+      const x = px * scale + LEFT;
+      const y = py * scale + top;
+      const last = path.at(-1);
+      if (last) length += Math.hypot(x - last.x, y - last.y);
+      path.push({ x, y, at: length, lifted: i === 0 && l > 0 });
+    })
+  );
+
+  let j = 1;
+  const ink = Array.from({ length: DOTS }, (_, i): InkPoint => {
+    const at = (i / (DOTS - 1)) * length;
+    while (j < path.length - 1 && path[j].at < at) j++;
+    const a = path[j - 1];
+    const b = path[j];
+    const t = clamp((at - a.at) / (b.at - a.at || 1), 0, 1);
+    return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), lifted: b.lifted };
+  });
+  return { ink, width: right * scale };
+}
+
+/** The same number of dots as a noisy line chart that slowly climbs. */
+function plotChart(width: number): Pair[] {
+  let noise = 0;
+  const values = Array.from({ length: CHART_POINTS }, () => {
+    noise = noise * 0.55 + (Math.random() - 0.5) * 0.9;
+    return noise;
+  });
+  return Array.from({ length: DOTS }, (_, i): Pair => {
+    const across = i / (DOTS - 1);
+    const spot = across * (CHART_POINTS - 1);
+    const from = Math.floor(spot);
+    const value = mix(values[from], values[Math.min(CHART_POINTS - 1, from + 1)], spot - from);
+    return [LEFT + across * width, SIGNATURE_HEIGHT * (0.62 - across * 0.24 - value * 0.26)];
+  });
+}
+
+/** Returns a function that draws the picture for any moment, in seconds. */
+export function createSignature() {
+  const { ink, width } = writeName();
+  const chart = plotChart(width);
+
+  return (ctx: CanvasRenderingContext2D, seconds: number) => {
+    ctx.clearRect(0, 0, SIGNATURE_WIDTH, SIGNATURE_HEIGHT);
+    if (seconds < 0) return;
+
+    const chartFade = clamp(seconds * 2, 0, 1) * (1 - ease((seconds - 1.7) / 0.7));
+    const drawnTo = Math.floor(ease(seconds / 1.4) * (DOTS - 1));
+
+    if (chartFade > 0) {
+      ctx.strokeStyle = `rgba(139,147,163,${0.22 * chartFade})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const y = SIGNATURE_HEIGHT * (0.18 + i * 0.16);
+        ctx.moveTo(LEFT, y);
+        ctx.lineTo(LEFT + width, y);
+      }
+      ctx.stroke();
+    }
+
+    // Each dot travels from its place on the chart to its place in the name, left to right.
+    const dots = ink.map(({ x, y, lifted }, i) => {
+      const t = ease((seconds - 1.8 - (i / DOTS) * 0.7) / 0.9);
+      return {
+        x: mix(chart[i][0], x, t),
+        y: mix(chart[i][1], y, t),
+        // The line between two letters disappears as the name forms.
+        joined: !lifted || t < 0.65,
+      };
+    });
+    const trace = (from: number, to: number) => {
+      ctx.beginPath();
+      for (let i = from + 1; i <= to; i++) {
+        if (!dots[i].joined) continue;
+        if (i === from + 1 || !dots[i - 1].joined) ctx.moveTo(dots[i - 1].x, dots[i - 1].y);
+        ctx.lineTo(dots[i].x, dots[i].y);
+      }
+      ctx.stroke();
+    };
+
+    ctx.lineCap = ctx.lineJoin = "round";
+    ctx.globalCompositeOperation = "lighter";
+    // Two wide, faint lines make the glow. The thin one is the ink.
+    for (const [thickness, strength] of [
+      [LINE * 5, 0.07],
+      [LINE * 2.6, 0.16],
+      [LINE, 0.95],
+    ]) {
+      ctx.lineWidth = thickness;
+      ctx.strokeStyle = `rgba(${AMBER},${strength})`;
+      trace(0, drawnTo);
+    }
+
+    if (chartFade > 0) {
+      ctx.fillStyle = `rgba(${PALE},${chartFade})`;
+      for (let i = 0; i <= drawnTo; i += DOTS / (CHART_POINTS - 1)) {
+        ctx.beginPath();
+        ctx.arc(dots[i].x, dots[i].y, LINE * 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // A light runs along the name every four seconds.
+    if (seconds > SIGNATURE_DONE) {
+      const front = Math.floor((((seconds - SIGNATURE_DONE) / 2.6) % 1.5) * DOTS);
+      const to = Math.min(front, DOTS - 1);
+      for (let layer = 0; layer < 5; layer++) {
+        const from = Math.max(0, front - LIGHT_LENGTH + layer * 18);
+        if (from >= to) continue;
+        ctx.lineWidth = LINE * (0.8 + layer * 0.22);
+        ctx.strokeStyle = `rgba(${PALE},${0.12 + layer * 0.1})`;
+        trace(from, to);
+      }
+    }
+    ctx.globalCompositeOperation = "source-over";
+  };
+}
+```
+
+**File: `app/components/SignatureName.tsx`**
+
+```tsx
+"use client";
+
+import { useEffect, useRef } from "react";
+import {
+  createSignature,
+  SIGNATURE_DONE,
+  SIGNATURE_HEIGHT,
+  SIGNATURE_WIDTH,
+} from "../lib/signature";
+import { useReducedMotionAfterHydration } from "../lib/useReducedMotionAfterHydration";
+
+/** Wait for the particles to finish the headline first. */
+const START_DELAY = 1.7;
+
+/** "Snehan" above the headline: a line chart that turns into a signature. */
+export default function SignatureName({ paused }: { paused: boolean }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const drawRef = useRef<ReturnType<typeof createSignature>>(null);
+  const secondsRef = useRef(-START_DELAY);
+  const still = useReducedMotionAfterHydration() || paused;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+
+    // Drawn a little larger than it is shown, so the thin line stays sharp.
+    const ratio = Math.min(3, (window.devicePixelRatio || 1) * 1.5);
+    canvas.width = SIGNATURE_WIDTH * ratio;
+    canvas.height = SIGNATURE_HEIGHT * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const draw = (drawRef.current ??= createSignature());
+
+    // Paused or reduced motion: never stop on a half-written name.
+    if (still) {
+      secondsRef.current = Math.max(secondsRef.current, SIGNATURE_DONE);
+      draw(ctx, secondsRef.current);
+      return;
+    }
+
+    let raf = 0;
+    let last = 0;
+    const tick = (now: number) => {
+      if (last) secondsRef.current += Math.min(now - last, 100) / 1000;
+      last = now;
+      draw(ctx, secondsRef.current);
+      raf = requestAnimationFrame(tick);
+    };
+    // Only runs while it is on screen.
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      last = 0;
+      if (entry.isIntersecting) raf = requestAnimationFrame(tick);
+    });
+    visibility.observe(canvas);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      visibility.disconnect();
+    };
+  }, [still]);
+
+  return (
+    <p className="mb-1.5">
+      <span className="sr-only">Snehan</span>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="-ml-1.5 block"
+        style={{ width: SIGNATURE_WIDTH, height: SIGNATURE_HEIGHT }}
+      />
+    </p>
+  );
+}
+```
+
+Now make these small edits. Each "Find" text appears exactly once in its file. Change nothing else.
+
+**Edit: `app/components/ParticleFrame.tsx`**
+
+Find:
+
+```tsx
+  scene,
+  word,
+}: {
+```
+
+Replace with:
+
+```tsx
+  scene,
+  word,
+  onPausedChange,
+}: {
+```
+
+Find:
+
+```tsx
+  scene: number;
+  word: string | null;
+}) {
+```
+
+Replace with:
+
+```tsx
+  scene: number;
+  word: string | null;
+  /** Lets the signature stop and start with the particles. */
+  onPausedChange: (paused: boolean) => void;
+}) {
+```
+
+Find:
+
+```tsx
+    setPaused(!paused);
+```
+
+Replace with:
+
+```tsx
+    setPaused(!paused);
+    onPausedChange(!paused);
+```
+
+**Edit: `app/components/Hero.tsx`**
+
+Find:
+
+```tsx
+import Link from "next/link";
+```
+
+Replace with:
+
+```tsx
+import { useState } from "react";
+import Link from "next/link";
+```
+
+Find:
+
+```tsx
+import TechStackTags, { type Skill } from "./TechStackTags";
+```
+
+Replace with:
+
+```tsx
+import SignatureName from "./SignatureName";
+import TechStackTags, { type Skill } from "./TechStackTags";
+```
+
+Find:
+
+```tsx
+stageRef, scene, word } = useParticleStage();
+```
+
+Replace with:
+
+```tsx
+stageRef, scene, word } = useParticleStage();
+  const [paused, setPaused] = useState(false);
+```
+
+Find:
+
+```tsx
+            <p className="font-mono text-xl text-accent sm:text-2xl">Snehan</p>
+```
+
+Replace with:
+
+```tsx
+            <SignatureName paused={paused} />
+```
+
+Find:
+
+```tsx
+        <ParticleFrame frameRef={frameRef} stageRef={stageRef} scene={scene} word={word} />
+```
+
+Replace with:
+
+```tsx
+        <ParticleFrame
+          frameRef={frameRef}
+          stageRef={stageRef}
+          scene={scene}
+          word={word}
+          onPausedChange={setPaused}
+        />
+```
+
+**Checkpoint:** `npm run lint` and `npm run build` pass. Then run `npm run dev` and check:
+
+1. A line chart draws above the headline, then turns into "Snehan" in handwriting.
+2. A light runs along the name every four seconds.
+3. Pause stops the particles **and** the signature. Play starts both again.
+4. Pausing in the first two seconds shows the finished name, never a half-written one.
+5. Going to Projects and back to Home plays it again.
+6. At 320px wide, the name fits and the page does not scroll sideways.
+
+**Commit:** `feat(hero): draw the name as a signature`
+
+---
+
+### Step 6: Update the written spec
 
 *Subagent: none, main thread*
 
@@ -1789,26 +2243,27 @@ In `PORTFOLIO_SPEC.md`, replace the whole **Signature visual** and **Motion** se
 
 - Amber particles on a 2D canvas spell the headline, then play the five steps of a
   data science project in a loop: cleaning, exploring, grouping, training, predicting
+- Above the headline, a line chart draws itself and bends into "Snehan" in handwriting
 - Data science subjects only, and the particles always stay inside the hero
-- Visitors can jump to a step, pause, or point at a skill tag to spell it
+- Visitors can jump to a step, pause everything, or point at a skill tag to spell it
 - With `prefers-reduced-motion` on, one finished picture is shown and nothing moves
 - No WebGL, so it works in every browser
 
 ### Motion
 
-- Hero: the data science story (see above)
+- Hero: the data science story and the signature (see above)
 - Featured project cards: tilt towards the mouse, and their drawings play on hover
   and once on first view
 - Elsewhere: subtle fade/slide-in on scroll only
 ```
 
-In `.claude/agents/design-system-builder.md`, change the hero network-graph description to: "The hero particle story (`app/lib/particles/` and `ParticleFrame.tsx`), described in PORTFOLIO_SPEC.md".
+In `.claude/agents/design-system-builder.md`, change the hero network-graph description to: "The hero particle story (`app/lib/particles/` and `ParticleFrame.tsx`) and the signature (`app/lib/signature.ts` and `SignatureName.tsx`), described in PORTFOLIO_SPEC.md".
 
 **Commit** (include `DATA_STORY_HERO.md`): `docs: describe the new hero animation in the spec`
 
 ---
 
-### Step 6: Test, preview, then go live
+### Step 7: Test, preview, then go live
 
 *Subagents: qa-debugger, then deploy-engineer*
 
@@ -1817,8 +2272,9 @@ Test at 360px, 390px, 768px and 1440px wide:
 - [ ] No sideways scrolling at any width
 - [ ] Tapping a skill tag on a phone spells the word
 - [ ] Keyboard: Tab reaches every tag, dot and the pause button, with a visible focus ring
-- [ ] Reduced motion on (Chrome DevTools, Rendering tab): nothing moves, the pause button is hidden, the dots still work
-- [ ] Home, then Projects, then Home again: the animation starts again with no errors
+- [ ] Reduced motion on (Chrome DevTools, Rendering tab): nothing moves, the finished signature shows, the pause button is hidden, the dots still work
+- [ ] The pause button stops the particles and the signature together
+- [ ] Home, then Projects, then Home again: both animations start again with no errors
 - [ ] `npm run lint` and `npm run build` pass
 
 Then push the branch:
@@ -1837,6 +2293,8 @@ Merge into `main` only after Snehan says it looks right, because that updates th
 |---|---|
 | Letters appear in the wrong font | The font name was typed in by hand. `next/font` renames fonts, so the code must read the name from the `<h1>`, as `stage.ts` does. |
 | Headline does not appear | It is hidden for about 1.5 seconds, and always comes back within 3.2 seconds. If not, look for an error in the console. |
+| The name is missing above the headline | It starts about 1.7 seconds after the page opens. If it never comes, look for an error in the console. |
+| The signature keeps moving after Pause | The `onPausedChange` edits in Step 5 are missing from `ParticleFrame.tsx` or `Hero.tsx`. |
 | Particles cover the text | The `<canvas>` must come before `SpotlightSection` in `Hero.tsx`. |
 | Slow on an old phone | Lower `PHONE_PARTICLES` in `stage.ts` from 1500 to 900. |
 | `Cannot find name 'LayoutProps'` from `tsc` | Next.js creates that type during `npm run build`. Run the build instead. |
