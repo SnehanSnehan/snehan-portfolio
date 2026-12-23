@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://snehan-portfolio-six.vercel.app";
 
 export const SITE_NAME = "Snehan";
-export const SITE_TITLE = "Snehan — Data Scientist & Analytics Engineer";
+export const SITE_TITLE = "Snehan — Data Scientist & Data Analyst";
 export const SITE_DESCRIPTION =
   "Portfolio of Snehan, MSc Data Science & Analytics: a dissertation on student satisfaction, a Power BI waiting-list dashboard and a job tracker web app.";
 export const SITE_LOCALE = "en_IE";

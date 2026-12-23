@@ -36,7 +36,7 @@ export default function Hero() {
               ref={headlineRef}
               className="font-display text-4xl font-semibold leading-tight sm:text-5xl"
             >
-              Data Scientist &amp; Analytics Engineer
+              Data Scientist &amp; Data Analyst
             </h1>
           </div>
 

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { loadOgFonts, OG_COLORS } from "./lib/ogFonts";
 
-export const alt = "Snehan — Data Scientist & Analytics Engineer";
+export const alt = "Snehan — Data Scientist & Data Analyst";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -50,7 +50,7 @@ export default async function OpengraphImage() {
           }}
         >
           <div style={{ display: "flex" }}>Data Scientist &amp;</div>
-          <div style={{ display: "flex" }}>Analytics Engineer</div>
+          <div style={{ display: "flex" }}>Data Analyst</div>
         </div>
 
         <div

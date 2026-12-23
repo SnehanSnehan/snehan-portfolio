@@ -88,7 +88,7 @@ Shared layout: persistent header (logo + nav links + "Get in touch" CTA) and foo
 
 **Hero (above the fold — no scrolling required to see this):**
 - Name: **Snehan**
-- Title: **Data Scientist & Analytics Engineer**
+- Title: **Data Scientist & Data Analyst**
 - Headline: "MSc Data Science & Analytics. I turn messy, real-world data — job
   postings, survey responses, tourism facilities — into models and dashboards people
   can actually act on."
