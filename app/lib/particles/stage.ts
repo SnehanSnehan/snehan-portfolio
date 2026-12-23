@@ -74,6 +74,7 @@ export class ParticleStage {
   private raf = 0;
   private lastTick = 0;
   private carry = 0;
+  private skipFrame = false;
   private visible = true;
   private reduced: boolean;
   private pausedAt: number | null = null;
@@ -381,6 +382,15 @@ export class ParticleStage {
   }
 
   private readonly tick = (now: number) => {
+    // Phones draw on every other frame (30 fps on a 60Hz screen). The steps
+    // below are counted from the time passed, so the speed stays the same.
+    if (this.width < 700) {
+      this.skipFrame = !this.skipFrame;
+      if (this.skipFrame) {
+        this.raf = requestAnimationFrame(this.tick);
+        return;
+      }
+    }
     this.advance(now);
     // Same speed on 60Hz and 120Hz screens; at most 3 steps after a slow frame.
     const elapsed = this.lastTick ? now - this.lastTick : STEP_MS;
