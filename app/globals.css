@@ -82,3 +82,116 @@ body {
     background-position: 0% 50%;
   }
 }
+
+/* The featured cards tilt towards the mouse. TiltCard.tsx sets the variables. */
+.tilt-card {
+  perspective: 900px;
+}
+
+.tilt-card .featured-glow-border {
+  transform: rotateX(var(--lean, 0deg)) rotateY(var(--turn, 0deg))
+    translateY(var(--lift, 0px));
+  transition:
+    transform 0.18s ease-out,
+    box-shadow 0.3s;
+}
+
+.tilt-card.is-hot .featured-glow-border {
+  box-shadow: 0 26px 60px -12px rgba(232, 163, 61, 0.38);
+}
+
+/* The whole card lifts here, so the link inside does not lift a second time. */
+.tilt-card .featured-glow-border > a:hover {
+  translate: none;
+}
+
+.tilt-card-light {
+  position: absolute;
+  inset: 2px;
+  border-radius: 7px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    260px circle at var(--light-x, 50%) var(--light-y, 50%),
+    rgba(255, 214, 140, 0.2),
+    transparent 70%
+  );
+}
+
+.tilt-card.is-hot .tilt-card-light {
+  opacity: 1;
+}
+
+/* Moving parts of the card drawings. They only move inside a card that is playing. */
+.anim-bar,
+.anim-code {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.anim-code {
+  transform-origin: 0 50%;
+}
+
+.anim-code,
+.anim-arrive {
+  opacity: 0;
+}
+
+.anim-minute,
+.anim-hour {
+  transform-origin: 82px 66px;
+}
+
+.is-playing .anim-code,
+.is-playing .anim-arrive {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-playing .anim-bar {
+    animation: bar-grow 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .is-playing .anim-minute {
+    animation: hand-turn 2.2s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+
+  .is-playing .anim-hour {
+    animation: hand-turn 2.2s cubic-bezier(0.3, 0, 0.1, 1) reverse;
+  }
+
+  .is-playing .anim-arrive {
+    animation: patient-arrive 0.8s 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .is-playing .anim-code {
+    animation: code-type 0.5s linear backwards;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes hand-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes patient-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+}
+
+@keyframes code-type {
+  from {
+    transform: scaleX(0);
+  }
+}

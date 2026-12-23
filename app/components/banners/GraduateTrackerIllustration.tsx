@@ -3,6 +3,14 @@
 // Person and laptop are kept spatially separate (not overlapping) since two
 // same-color shapes merge seamlessly where they overlap — separation is what
 // keeps each element individually readable as a silhouette.
+// Lines of code that type themselves on the laptop while the card plays.
+const CODE = [
+  { x: 242, y: 81, width: 34 },
+  { x: 248, y: 89, width: 46 },
+  { x: 248, y: 97, width: 28 },
+  { x: 242, y: 105, width: 40 },
+];
+
 export default function GraduateTrackerIllustration() {
   return (
     <g fill="var(--accent)">
@@ -16,6 +24,16 @@ export default function GraduateTrackerIllustration() {
       {/* laptop: upright screen + base tray on the desk */}
       <rect x="235" y="74" width="70" height="44" rx="3" />
       <rect x="222" y="118" width="96" height="6" rx="2" />
+      {CODE.map((line, i) => (
+        <rect
+          key={line.y}
+          className="anim-code"
+          style={{ animationDelay: `${0.1 + i * 0.4}s` }}
+          {...line}
+          height="4"
+          fill="var(--surface)"
+        />
+      ))}
     </g>
   );
 }

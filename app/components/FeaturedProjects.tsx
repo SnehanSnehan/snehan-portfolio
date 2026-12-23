@@ -1,6 +1,7 @@
 import { featuredSlugs, projects } from "../lib/projects";
 import ProjectCard from "./ProjectCard";
 import StagedReveal from "./StagedReveal";
+import TiltCard from "./TiltCard";
 
 // Chosen by name in featuredSlugs (see PROJECT_DATA_UPDATE.md "Featured order").
 // A misspelt slug fails the build instead of silently showing fewer cards.
@@ -25,9 +26,9 @@ export default function FeaturedProjects() {
             delay={i * 0.12}
             direction={i % 2 === 0 ? "left" : "right"}
           >
-            <div className="featured-glow-border h-full">
+            <TiltCard>
               <ProjectCard project={project} />
-            </div>
+            </TiltCard>
           </StagedReveal>
         ))}
       </div>

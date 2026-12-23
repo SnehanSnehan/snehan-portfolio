@@ -13,8 +13,8 @@ export default function NtpfIllustration() {
       {/* wall clock */}
       <circle cx="82" cy="66" r="24" fill="none" stroke="var(--accent)" strokeWidth="5" />
       <g stroke="var(--accent)" strokeWidth="4" strokeLinecap="round">
-        <line x1="82" y1="66" x2="82" y2="50" />
-        <line x1="82" y1="66" x2="94" y2="72" />
+        <line className="anim-minute" x1="82" y1="66" x2="82" y2="50" />
+        <line className="anim-hour" x1="82" y1="66" x2="94" y2="72" />
       </g>
 
       {CHAIRS.map((x, i) => (
@@ -25,14 +25,13 @@ export default function NtpfIllustration() {
             <rect x={x + 4} y="106" width="4" height="18" />
             <rect x={x + 32} y="106" width="4" height="18" />
           </g>
-          {SEATED[i] && (
-            <g>
-              <circle cx={x + 20} cy="62" r="9" />
-              <path d={`M ${x + 8} 106 L ${x + 10} 80 Q ${x + 10} 74 ${x + 16} 74 L ${x + 24} 74 Q ${x + 30} 74 ${x + 30} 80 L ${x + 32} 106 Z`} />
-              <rect x={x + 11} y="106" width="7" height="18" rx="2" />
-              <rect x={x + 22} y="106" width="7" height="18" rx="2" />
-            </g>
-          )}
+          {/* The empty chair's patient is only visible while the card plays. */}
+          <g className={SEATED[i] ? undefined : "anim-arrive"}>
+            <circle cx={x + 20} cy="62" r="9" />
+            <path d={`M ${x + 8} 106 L ${x + 10} 80 Q ${x + 10} 74 ${x + 16} 74 L ${x + 24} 74 Q ${x + 30} 74 ${x + 30} 80 L ${x + 32} 106 Z`} />
+            <rect x={x + 11} y="106" width="7" height="18" rx="2" />
+            <rect x={x + 22} y="106" width="7" height="18" rx="2" />
+          </g>
         </g>
       ))}
     </g>

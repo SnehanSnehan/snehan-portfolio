@@ -11,9 +11,11 @@ const PAIRS = [
 export default function DissertationIllustration() {
   return (
     <g>
-      {PAIRS.map((p) => (
+      {PAIRS.map((p, i) => (
         <g key={p.x}>
           <rect
+            className="anim-bar"
+            style={{ animationDelay: `${i * 0.4}s` }}
             x={p.x}
             y={BASE - p.irish}
             width="32"
@@ -22,6 +24,8 @@ export default function DissertationIllustration() {
           />
           {/* inset by half the stroke, so the outline spans the same height */}
           <rect
+            className="anim-bar"
+            style={{ animationDelay: `${i * 0.4 + 0.12}s` }}
             x={p.x + 44}
             y={BASE - p.international + 2}
             width="28"
