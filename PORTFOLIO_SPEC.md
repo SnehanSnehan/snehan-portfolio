@@ -56,20 +56,21 @@ Shared layout: persistent header (logo + nav links + "Get in touch" CTA) and foo
 - Monospace (e.g. JetBrains Mono) may be used sparingly as **accent styling only**
   (tags, stat labels, code-like details) — not a full third typographic voice
 
-### Signature visual: animated hero graphic
+### Signature visual: the data science story
 
-- An animated node/network graph in the hero section — nodes (dots) connected by
-  lines, subtly animating/drifting, evoking a live data/network visualization
-- Should feel alive but not distracting — low-key motion, not flashy
-- Respect `prefers-reduced-motion` — disable/simplify animation for users who have
-  that setting on
+- Amber particles on a 2D canvas spell the headline, then play the five steps of a
+  data science project in a loop: cleaning, exploring, grouping, training, predicting
+- Data science subjects only, and the particles always stay inside the hero
+- Visitors can jump to a step, pause, or point at a skill tag to spell it
+- With `prefers-reduced-motion` on, one finished picture is shown and nothing moves
+- No WebGL, so it works in every browser
 
-### Motion: moderate
+### Motion
 
-- Animated hero graphic: yes (see above)
-- Elsewhere: subtle fade/slide-in on scroll for sections (e.g. using Framer Motion or
-  CSS `IntersectionObserver`-triggered classes) — keep it minimal, not a scroll effect
-  on every single element
+- Hero: the data science story (see above)
+- Featured project cards: tilt towards the mouse, and their drawings play on hover
+  and once on first view
+- Elsewhere: subtle fade/slide-in on scroll only
 
 ### Design constraints carried from research
 

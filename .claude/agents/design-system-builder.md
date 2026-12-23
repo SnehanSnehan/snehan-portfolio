@@ -12,8 +12,7 @@ that belongs to page-builder. You build the system, not the pages.
 
 - Tailwind config: color tokens, font families, spacing/sizing extensions
 - Global CSS (fonts loaded, base styles)
-- The animated hero network-graph component (nodes + connecting lines, subtle
-  drift/motion, respecting `prefers-reduced-motion`)
+- The hero particle story (`app/lib/particles/` and `ParticleFrame.tsx`), described in PORTFOLIO_SPEC.md
 - Shared layout: header (logo, nav links, CTA), footer (contact links), and the
   overall page wrapper/layout component every page uses
 - Any shared UI primitives other pages will reuse: buttons, tag/chip components,
