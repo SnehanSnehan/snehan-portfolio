@@ -121,7 +121,7 @@ function ControlButton({
       aria-label={label}
       aria-pressed={pressed}
       onClick={onClick}
-      className="grid h-11 w-7 cursor-pointer place-items-center rounded"
+      className="grid h-11 w-7 cursor-pointer place-items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
     >
       {children}
     </button>
