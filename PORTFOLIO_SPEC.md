@@ -71,6 +71,7 @@ Shared layout: persistent header (logo + nav links + "Get in touch" CTA) and foo
 - Hero: the data science story and the signature (see above)
 - Featured project cards: tilt towards the mouse, and their drawings play on hover
   and once on first view
+- About photo: data points form the portrait once when the page opens (Portrait.tsx)
 - Elsewhere: subtle fade/slide-in on scroll only
 
 ### Design constraints carried from research
@@ -132,6 +133,7 @@ Scientist / ML Engineer roles across Ireland, + contact links
 - Hobby tags: Indian classical dance, Group travel planning, Building side projects
 - Skills section below bio, grouped into 4 categories (see Section 5) — chip/tag
   style, **no percentage bars**
+- Portrait beside the opening line. About page only. Never compress app/images/snehan-portrait.jpg, and keep quality 95 in Portrait.tsx
 
 ### Contact (`/contact`)
 
