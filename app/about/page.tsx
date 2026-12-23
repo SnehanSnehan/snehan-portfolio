@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Portrait from "../components/Portrait";
 import Reveal from "../components/Reveal";
+import SkillTiles from "../components/SkillTiles";
 import { pageMetadata } from "../lib/site";
 
 export const metadata = pageMetadata({
@@ -15,31 +16,6 @@ const EYEBROW = [
   "Open to graduate data roles",
   "Dublin, Ireland",
   "MSc Data Science & Analytics, Maynooth (2:1)",
-];
-
-const SKILLS = [
-  {
-    category: "Data & Analysis",
-    items: ["Python", "R", "SQL", "Data Cleaning", "Data Visualisation", "Power BI"],
-  },
-  {
-    category: "Statistics & ML",
-    items: [
-      "Regression & Statistical Modelling",
-      "Scikit-learn",
-      "Random Forest & XGBoost",
-      "SHAP Explainability",
-      "Model Validation",
-    ],
-  },
-  {
-    category: "Spatial & Databases",
-    items: ["PostgreSQL", "PostGIS", "QGIS", "Spatial Analysis"],
-  },
-  {
-    category: "Engineering",
-    items: ["Streamlit", "Next.js & React", "Node & MongoDB", "Docker & GitLab CI/CD", "Git", "Java"],
-  },
 ];
 
 // A link inside a sentence, with a 44px tap target: the padding does not move the
@@ -122,25 +98,7 @@ export default function AboutPage() {
       </Reveal>
 
       <h2 className="mt-14 font-display text-2xl font-semibold">Skills</h2>
-      <div className="mt-6 grid gap-8 sm:grid-cols-2">
-        {SKILLS.map((group, i) => (
-          <Reveal key={group.category} delay={(i % 2) * 0.1}>
-            <h3 className="font-mono text-xs uppercase tracking-wide text-muted">
-              {group.category}
-            </h3>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {group.items.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full border border-border bg-surface px-3 py-1 text-sm text-foreground"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </Reveal>
-        ))}
-      </div>
+      <SkillTiles />
     </main>
   );
 }

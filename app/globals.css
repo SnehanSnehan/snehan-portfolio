@@ -208,3 +208,51 @@ body {
     transform: scaleX(0);
   }
 }
+
+/* Skills on the About page: the answer box appears row by row. */
+@media (prefers-reduced-motion: no-preference) {
+  .proof-row {
+    animation: proof-in 0.35s ease-out backwards;
+  }
+
+  .proof-bar {
+    transform-origin: 50% 0;
+    animation: proof-bar-in 0.4s ease-out backwards;
+  }
+}
+
+@keyframes proof-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes proof-bar-in {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* The skill icons draw themselves when their tile is pointed at or chosen. */
+.skill-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-tile:hover .skill-icon path,
+  .skill-tile[aria-pressed="true"] .skill-icon path {
+    stroke-dasharray: 1 1.1;
+    animation: skill-draw 0.7s ease-out;
+  }
+}
+
+@keyframes skill-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

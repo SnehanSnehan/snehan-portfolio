@@ -73,6 +73,7 @@ Shared layout: persistent header (logo + nav links + "Get in touch" CTA) and foo
   and once on first view
 - About photo: data points form the portrait once when the page opens (Portrait.tsx)
 - Achievements page: volunteering is a vertical timeline whose amber line draws as the page scrolls (Timeline.tsx). Design locked
+- About skills: tiles fly into the grid once, and choosing one shows the projects that used it (SkillTiles.tsx)
 - Elsewhere: subtle fade/slide-in on scroll only
 
 ### Design constraints carried from research
@@ -167,7 +168,9 @@ Scientist / ML Engineer roles across Ireland, + contact links
 > Data Analyst, Data Scientist, and ML Engineer roles in Ireland — Dublin, Cork,
 > Limerick, or remote/hybrid.
 
-### Skills (4 groups, chip style, no bars)
+### Skills (4 groups, icon tiles, no bars)
+
+The live list is in app/lib/skills.ts, with the project behind each skill. Design locked
 
 - **Data & Analysis:** Python, R, SQL, Power BI, Data Cleaning
 - **ML & AI:** Scikit-learn, Deep Learning, Explainable AI, Statistical Modelling
