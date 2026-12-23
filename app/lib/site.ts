@@ -48,7 +48,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: full,
       description,
-      images: ["/twitter-image"],
+      images: [{ url: "/twitter-image", alt: OG_IMAGE.alt }],
     },
   };
 }
