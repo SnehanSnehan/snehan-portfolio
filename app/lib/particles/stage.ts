@@ -31,7 +31,7 @@ type Options = {
 };
 
 const DESKTOP_PARTICLES = 3000;
-const PHONE_PARTICLES = 1500;
+const PHONE_PARTICLES = 900;
 const STEP_MS = 1000 / 60;
 const HEADLINE_MS = 1500;
 const RELEASE_MS = 1750;
