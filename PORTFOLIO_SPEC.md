@@ -90,12 +90,13 @@ Shared layout: persistent header (logo + nav links + "Get in touch" CTA) and foo
 - Name: **Snehan**
 - Title: **Data Scientist & Analytics Engineer**
 - Headline: "MSc Data Science & Analytics. I turn messy, real-world data — job
-  postings, tourism GPS records, crop imagery — into models and dashboards people can
-  actually act on."
+  postings, survey responses, tourism facilities — into models and dashboards people
+  can actually act on."
 - Tech stack line (small tags): Python, R, SQL, PostgreSQL / PostGIS, Scikit-learn,
   Streamlit, Power BI
 - CTAs: "View projects" (primary, → /projects), GitHub link, LinkedIn link
-- Animated network-graph visual alongside/behind the hero text
+- The data science particle story beside the hero text (see Signature visual):
+  particles spell the headline, then play the five steps in a loop
 
 **Featured projects section** (directly below hero, before any About content):
 - Cards for all 3 projects (see Section 5), each linking to its full case study page

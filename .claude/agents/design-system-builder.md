@@ -1,6 +1,6 @@
 ---
 name: design-system-builder
-description: Use this agent for setting up the Tailwind config, color tokens, typography, the animated hero network graph, and shared layout components (header, footer, nav). This agent owns everything that makes the site LOOK like the design system before individual pages get built. Use PROACTIVELY at the start of the build, before any page work begins.
+description: Use this agent for setting up the Tailwind config, color tokens, typography, the hero particle story, and shared layout components (header, footer, nav). This agent owns everything that makes the site LOOK like the design system before individual pages get built. Use PROACTIVELY at the start of the build, before any page work begins.
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 
@@ -30,11 +30,12 @@ but anything that changes the actual look/feel materially should be confirmed fi
 ## How you work
 
 - Build incrementally: Tailwind config → global styles → header/footer → hero
-  network graph → shared primitives. Stop after each piece for a visual check.
+  particle story → shared primitives. Stop after each piece for a visual check.
 - After building something visual, always tell the user exactly what to look at in
   the browser to confirm it matches intent (e.g. "run `npm run dev`, open
   localhost:3000, you should see the dark navy background with the amber accent
-  button and an animated dot/line graphic in the hero").
+  button, and amber particles that spell the headline and then play the data
+  science story in the hero").
 - Never invent new color values, fonts, or motion patterns not derived from the
   spec's Section 3.
 - Flag explicitly if the amber accent text fails the 4.5:1 contrast requirement in
