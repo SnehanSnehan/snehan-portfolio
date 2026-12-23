@@ -98,12 +98,19 @@ function createReveal(image: HTMLImageElement, canvas: HTMLCanvasElement) {
   ctx.imageSmoothingQuality = "high";
   const cellW = width / COLUMNS;
   const cellH = height / ROWS;
-  const pieceW = image.naturalWidth / COLUMNS;
-  const pieceH = image.naturalHeight / ROWS;
+
+  // The whole photo at the canvas's own size. Pieces are cut from this in canvas pixels,
+  // because the size the browser reports for the image can differ from its real pixels.
+  const full = document.createElement("canvas").getContext("2d");
+  if (!full) return null;
+  full.canvas.width = width;
+  full.canvas.height = height;
+  full.imageSmoothingQuality = "high";
+  full.drawImage(image, 0, 0, width, height);
 
   return (seconds: number) => {
     if (seconds >= TOTAL) {
-      ctx.drawImage(image, 0, 0, width, height);
+      ctx.drawImage(full.canvas, 0, 0);
       return;
     }
     ctx.fillStyle = "#1a2230"; // --surface
@@ -130,11 +137,11 @@ function createReveal(image: HTMLImageElement, canvas: HTMLCanvasElement) {
           const w = cellW * open + (open === 1 ? 1 : 0);
           const h = cellH * open + (open === 1 ? 1 : 0);
           ctx.drawImage(
-            image,
-            col * pieceW + (pieceW * (1 - open)) / 2,
-            row * pieceH + (pieceH * (1 - open)) / 2,
-            pieceW * open,
-            pieceH * open,
+            full.canvas,
+            col * cellW + (cellW * (1 - open)) / 2,
+            row * cellH + (cellH * (1 - open)) / 2,
+            cellW * open,
+            cellH * open,
             x - (cellW * open) / 2,
             y - (cellH * open) / 2,
             w,
