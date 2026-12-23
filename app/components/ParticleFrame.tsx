@@ -45,11 +45,14 @@ export default function ParticleFrame({
   stageRef,
   scene,
   word,
+  onPausedChange,
 }: {
   frameRef: RefObject<HTMLDivElement | null>;
   stageRef: RefObject<StageHandle | null>;
   scene: number;
   word: string | null;
+  /** Lets the signature stop and start with the particles. */
+  onPausedChange: (paused: boolean) => void;
 }) {
   const reducedMotion = useReducedMotionAfterHydration();
   const [paused, setPaused] = useState(false);
@@ -59,6 +62,7 @@ export default function ParticleFrame({
     if (paused) stageRef.current?.resume();
     else stageRef.current?.pause();
     setPaused(!paused);
+    onPausedChange(!paused);
   }
 
   return (
