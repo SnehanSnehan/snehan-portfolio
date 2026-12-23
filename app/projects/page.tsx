@@ -6,7 +6,7 @@ import { pageMetadata } from "../lib/site";
 export const metadata = pageMetadata({
   title: "Projects",
   description:
-    "8 projects, each a full STAR case study: dissertation, waiting-list dashboard, job tracker, churn, job market, spatial tourism, global health and Ironman.",
+    "9 projects, each a full STAR case study: dissertation, waiting-list dashboard, Dublin bus stops, job tracker, churn, job market, tourism, health, Ironman.",
   path: "/projects",
 });
 

@@ -13,6 +13,8 @@ import ChurnSegmentExplorer from "../../components/graphics/ChurnSegmentExplorer
 import DissertationGapExplorer from "../../components/graphics/DissertationGapExplorer";
 import NtpfLongWaitExplorer from "../../components/graphics/NtpfLongWaitExplorer";
 import NtpfReportScreenshots from "../../components/NtpfReportScreenshots";
+import SpatialConfoundingExplorer from "../../components/graphics/SpatialConfoundingExplorer";
+import DublinCommuteFigures from "../../components/DublinCommuteFigures";
 import IronmanExplorerLazy from "../../components/graphics/IronmanExplorerLazy";
 import HealthExplorerLazy from "../../components/graphics/HealthExplorerLazy";
 import JobsExplorerLazy from "../../components/graphics/JobsExplorerLazy";
@@ -281,6 +283,37 @@ export default async function ProjectDetailPage({
               </div>
               <p className="mt-3 font-mono text-xs text-muted">
                 Latest snapshot in each month, sum of the four time bands. NTPF open data.
+              </p>
+            </section>
+          </>
+        )}
+
+        {slug === "dublin-bus-stops-car-commuting" && (
+          <>
+            <section aria-labelledby="dublin-maps">
+              <h2
+                id="dublin-maps"
+                className="font-mono text-xs uppercase tracking-wide text-muted"
+              >
+                The maps
+              </h2>
+              <div className="mt-4">
+                <DublinCommuteFigures />
+              </div>
+            </section>
+            <section aria-labelledby="explore-dublin">
+              <h2
+                id="explore-dublin"
+                className="font-mono text-xs uppercase tracking-wide text-muted"
+              >
+                Explore the model
+              </h2>
+              <div className="mt-4">
+                <SpatialConfoundingExplorer />
+              </div>
+              <p className="mt-3 font-mono text-xs text-muted">
+                Coefficients from the team&apos;s notebooks. The confidence interval for the spatial
+                error model crosses zero.
               </p>
             </section>
           </>

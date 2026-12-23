@@ -91,6 +91,32 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "dublin-bus-stops-car-commuting",
+    title: "Bus Stops and Car Commuting in Dublin: Spatial Regression",
+    tags: ["Python", "Spatial Regression", "GeoPandas", "PySAL", "Causal DAG"],
+    githubUrl: "https://github.com/SnehanSnehan/ncg613-dublin-car-commuting",
+    dataNote:
+      "Data: CSO Census of Population 2022 and NTA NaPTAN bus stops. Raw data is not included in the repository.",
+    metaDescription:
+      "More bus stops went with less car commuting in Dublin in an ordinary regression (p < 0.001), but not once spatial clustering was modelled (p = 0.366).",
+    situation:
+      "A three-person team project for Maynooth University's NCG613 Data Analytics Project module (December 2025 to June 2026). In the 2022 Census, an average of 38% of workers in each of Dublin's 5,013 Census Small Areas commuted by car. Bus stops cluster in the inner city, where car commuting is lowest, so it looks as if more bus stops mean less driving. But 4,769 of the 5,013 areas (95.1%) have no bus stop at all, and the dense inner city could explain both the bus stops and the low car use. The question was whether bus stops still mattered once those other factors were controlled.",
+    cardSummary:
+      "Do more bus stops mean less car commuting in Dublin? A three-person team project: a spatial regression on 5,013 Census Small Areas.",
+    task: "Answer our research question: to what extent does bus stop density explain the share of workers commuting by car across Dublin's Small Areas (Dublin City, Fingal, South Dublin and Dún Laoghaire–Rathdown), once other factors are controlled? We set three hypotheses. H1: areas with more bus stops have a lower car share in an ordinary regression. H2: the bus-stop effect is stronger in areas where more workers have short commutes. H3: the ordinary regression's residuals cluster in space, so neighbouring areas are not independent.",
+    action:
+      "We drew a causal diagram (DAG) in DAGitty to choose the controls: population density, socioeconomic status (the share of workers in unskilled jobs), the share of short commutes and the share working from home. The DAG treats car ownership as a mediator: bus stops can affect driving through car ownership, so controlling for it would hide part of the effect we wanted to measure, and we left it out. In Python (geopandas, libpysal, esda, spreg, statsmodels) we fitted an ordinary least squares (OLS) regression with HC3 robust standard errors, because the residual spread was uneven, and checked collinearity with variance inflation factors (all 1.56 or below). We measured how strongly the residuals clustered with Moran's I, using Queen contiguity weights between neighbouring areas, and mapped where they clustered with LISA. Robust Lagrange Multiplier tests found both kinds of spatial dependence (LM-Error 357.0, LM-Lag 927.6, both p < 0.001). The larger lag statistic points to a Spatial Lag Model by the usual rule, but we chose a Spatial Error Model, estimated by GMM, because the clustering reflects geography we could not measure, such as rail corridors and planning history, rather than one area's driving causing its neighbours'. We also fitted the Spatial Lag Model for comparison; its residuals were still clustered. Finally we split the areas at the median short-commute share (2,526 and 2,487 areas), fitted each half separately and compared them with a Chow test.",
+    result:
+      "Bus-stop density looked significant in the ordinary regression, but the effect disappeared once spatial clustering was modelled, so the OLS result was spatial confounding, not a bus effect. In OLS, the coefficient for bus-stop density (log of stops per km²) was −0.0142 (HC3 robust SE 0.003, t = −4.68, p < 0.001; R² = 0.304), but the residuals were strongly clustered (Moran's I 0.659, p = 0.001). In the Spatial Error Model (λ = 0.774) it fell to −0.0015 (p = 0.366, 95% CI about −0.005 to +0.002). Moran's I of the filtered residuals fell to 0.094, an 86% reduction, but it was still statistically significant, so the clustering was reduced, not removed. H1 was partly supported: supported in OLS, rejected in the Spatial Error Model. H2 was rejected: the two halves did differ (Chow F = 75.92, p < 0.001), but the bus-stop effect was slightly larger in the long-commute half, and the residuals still clustered within each half (Moran's I about 0.64). H3 was supported. A LISA map showed a continuous belt of high car commuting across Fingal and South Dublin. Limitations: area-level data cannot say what individual commuters do (the ecological fallacy); the results depend on the Small Area boundaries (the modifiable areal unit problem); the residual clustering was reduced but not fully removed; NaPTAN records where stops are, not how often buses call, so the bus measure is a rough proxy; and the data are from one year, so they show associations, not what adding bus stops would do.",
+    metrics: [
+      "5,013 Census Small Areas",
+      "OLS bus-stop effect: −0.0142, p < 0.001",
+      "Spatial error model: −0.0015, p = 0.366",
+      "Moran's I of residuals: 0.659 → 0.094",
+    ],
+    countUp: false,
+  },
+  {
     slug: "graduate-job-internship-tracker",
     title: "Graduate Job & Internship Tracker",
     tags: ["MERN", "Docker", "JWT Auth", "REST APIs"],

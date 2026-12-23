@@ -7,11 +7,13 @@ import GlobalHealthIllustration from "./GlobalHealthIllustration";
 import IronmanIllustration from "./IronmanIllustration";
 import DissertationIllustration from "./DissertationIllustration";
 import NtpfIllustration from "./NtpfIllustration";
+import DublinCommuteIllustration from "./DublinCommuteIllustration";
 
 const ILLUSTRATIONS: Record<string, ComponentType> = {
   "graduate-job-internship-tracker": GraduateTrackerIllustration,
   "msc-dissertation-student-satisfaction": DissertationIllustration,
   "ntpf-waiting-list-dashboard": NtpfIllustration,
+  "dublin-bus-stops-car-commuting": DublinCommuteIllustration,
   "ecommerce-churn-analysis": ChurnIllustration,
   "ai-job-market-intelligence": JobMarketIllustration,
   "tourism-spatial-analysis": TourismIllustration,

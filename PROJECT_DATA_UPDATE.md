@@ -1,7 +1,7 @@
 # Project Data Update — replaces Section 5 of PORTFOLIO_SPEC.md
 
 This document supersedes the original 3-project list in PORTFOLIO_SPEC.md Section 5.
-The site now has **8 real projects**, all with confirmed GitHub links. The
+The site now has **9 real projects**, all with confirmed GitHub links. The
 "Explainable AI for Precision Agriculture" project from the original spec has been
 **dropped** — no real repo exists for it, and it must not appear on the live site.
 
@@ -18,18 +18,19 @@ Chosen by name: the `featuredSlugs` list in `app/lib/projects.ts`.
 The AI job market project is no longer featured but stays on `/projects`, and the
 About page still links to it.
 
-## Full list (`/projects` page — all 8, in this order)
+## Full list (`/projects` page — all 9, in this order)
 
 1. MSc Dissertation: Student Satisfaction in Irish Higher Education
 2. Irish Hospital Waiting List Dashboard (Power BI)
-3. Graduate Job & Internship Tracker
-4. E-Commerce Customer Churn Analysis
-5. AI-Powered Job Market Intelligence & Skill Gap Analyzer
-6. Tourism Infrastructure Spatial Analysis
-7. Global Health Indicators Analysis
-8. Ironman Ireland 2022: Performance Analysis
+3. Bus Stops and Car Commuting in Dublin: Spatial Regression
+4. Graduate Job & Internship Tracker
+5. E-Commerce Customer Churn Analysis
+6. AI-Powered Job Market Intelligence & Skill Gap Analyzer
+7. Tourism Infrastructure Spatial Analysis
+8. Global Health Indicators Analysis
+9. Ironman Ireland 2022: Performance Analysis
 
-Each of the 8 needs its own detail page at `/projects/[slug]`, same pattern as
+Each of the 9 needs its own detail page at `/projects/[slug]`, same pattern as
 before (full STAR case study, Action-weighted).
 
 ---
@@ -345,6 +346,55 @@ diagnostics, R Markdown
   `data/raw` CSVs by `node scripts/generate-ntpf-data.mjs <path to data/raw>`.
   Re-run the script rather than editing the numbers by hand. Caption: Latest
   snapshot in each month, sum of the four time bands. NTPF open data.
+
+---
+
+## 9. Bus Stops and Car Commuting in Dublin: Spatial Regression
+
+(Listed third; see the order above. A three-person team project for Maynooth
+University's NCG613 Data Analytics Project module, December 2025 to June 2026.
+The repo and report do not say who did which part: write "we" throughout, make
+no claim that any part was Snehan's alone, and do not name the teammates.)
+
+**Repo:** `https://github.com/SnehanSnehan/ncg613-dublin-car-commuting`
+**Slug:** `dublin-bus-stops-car-commuting`
+**Tags:** Python, Spatial Regression, GeoPandas, PySAL, Causal DAG
+
+- **Situation, Task, Action, Result, card summary, metrics and meta
+  description:** as written in `app/lib/projects.ts`, which is the copy on the
+  page. Every figure comes from the saved outputs of the repo's two notebooks or
+  from report/NCG613_Report.pdf; the raw data is not in the repo.
+- **Key figures** (notebooks/02_spatial_regression.ipynb outputs): 5,013 Small
+  Areas; OLS bus-density coefficient -0.01417 (HC3 robust SE 0.00303, t = -4.679,
+  p < 0.001), 95% CI -0.0201 to -0.0082, R² = 0.304, VIFs 1.010 to 1.557;
+  Moran's I of OLS residuals 0.659 (p = 0.001); robust LM-Error 357.0, robust
+  LM-Lag 927.6 (both p < 0.001); Spatial Error Model (GMM) lambda 0.774,
+  coefficient -0.00153 (SE 0.00169, p = 0.366), 95% CI -0.0048 to +0.0018;
+  Moran's I of SEM-filtered residuals 0.094 (p = 0.001, an 86% reduction, still
+  significant: write "reduced", not "removed"); Spatial Lag Model bus-density
+  impacts -0.0023 direct, -0.0164 indirect, -0.0187 total; regimes 2,526 and
+  2,487 areas, Chow F = 75.92 (p < 0.001), Moran's I 0.636 and 0.638 within them.
+- **Hypotheses:** H1 partial (supported in OLS, rejected in SEM); H2 (effect
+  stronger in short-commute areas) rejected; H3 (OLS residuals spatially
+  autocorrelated) supported.
+- **Do not state** LISA cluster counts or the Low-High / Low-Low labels: the
+  notebook and report give different counts (1,447, 1,449 and 1,477 High-High),
+  and the notebook appears to swap esda's codes 2 and 3, so its "Low-High" city
+  centre cluster is most likely Low-Low. The High-High belt across Fingal and
+  South Dublin is safe to describe.
+- **Data note:** Data: CSO Census of Population 2022 and NTA NaPTAN bus stops.
+  Raw data is not included in the repository.
+- **Figures** (section "The maps"): `public/projects/dublin-bus-stops-car-commuting/`
+  `bus-stops-and-car-share.png` and `lisa-car-share-clusters.png`, copied from
+  `images/fig6_choropleth.png` and `images/fig10_lisa_cluster.png` in the repo,
+  each captioned "Figure from the team report".
+- **Graphic:** `SpatialConfoundingExplorer` ("The effect that disappeared"). All
+  values live in the one `FIGURES` const at the top of the file, with comments
+  citing the notebook cells. Caption: Coefficients from the team's notebooks. The
+  confidence interval for the spatial error model crosses zero.
+- **Banner:** `DublinCommuteIllustration` (card) and
+  `DublinCommuteIllustrationLarge` (detail page): a bus stop, a bus, a car and a
+  grid of map cells. Decorative only, no data.
 
 ---
 
