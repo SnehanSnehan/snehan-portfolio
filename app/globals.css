@@ -123,6 +123,19 @@ body {
   opacity: 1;
 }
 
+/* The About photo. Portrait.tsx draws the data points on top until this has faded in. */
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-photo {
+    animation: portrait-in 0.4s 2.5s backwards;
+  }
+}
+
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Moving parts of the card drawings. They only move inside a card that is playing. */
 .anim-bar,
 .anim-code {

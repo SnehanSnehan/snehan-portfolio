@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import Portrait from "../components/Portrait";
 import Reveal from "../components/Reveal";
 import { pageMetadata } from "../lib/site";
 
@@ -61,19 +62,26 @@ export default function AboutPage() {
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
       <h1 className="font-display text-3xl font-semibold">About</h1>
 
-      <Reveal className="mt-8 flex flex-col gap-4 leading-8 text-muted">
-        <ul className="flex flex-wrap gap-2">
-          {EYEBROW.map((item) => (
-            <li key={item} className="rounded-full border border-border px-3 py-1 font-mono text-xs text-accent">
-              {item}
-            </li>
-          ))}
-        </ul>
+      <div className="mt-8 flex flex-col gap-8 sm:flex-row-reverse sm:items-center sm:gap-10">
+        <div className="w-52 shrink-0 sm:w-60">
+          <Portrait />
+        </div>
+        <Reveal className="flex flex-1 flex-col gap-6">
+          <p className="font-display text-xl leading-snug text-foreground sm:text-2xl">
+            I like problems where the data is messy before it&apos;s useful, and I check my own numbers before anyone
+            else has to.
+          </p>
+          <ul className="flex flex-wrap gap-2">
+            {EYEBROW.map((item) => (
+              <li key={item} className="rounded-full border border-border px-3 py-1 font-mono text-xs text-accent">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
 
-        <p className="my-2 font-display text-xl leading-snug text-foreground sm:text-2xl">
-          I like problems where the data is messy before it&apos;s useful, and I check my own numbers before anyone else
-          has to.
-        </p>
+      <Reveal className="mt-10 flex flex-col gap-4 leading-8 text-muted">
 
         <p>
           I&apos;m an MSc Data Science &amp; Analytics graduate of Maynooth University, originally from Bangalore and now
