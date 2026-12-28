@@ -43,9 +43,11 @@ export default function Portrait() {
         const frame = createReveal(image, canvas);
         if (!frame) return;
         const start = performance.now();
+        let frames = 0;
         const tick = (now: number) => {
           const seconds = (now - start) / 1000;
-          frame(seconds);
+          // Every other frame is smooth enough and halves the work. The finished frame is always drawn.
+          if (frames++ % 2 === 0 || seconds >= TOTAL) frame(seconds);
           // Stays up until the photo behind it has fully faded in, then clears.
           if (seconds < TOTAL + 1) raf = requestAnimationFrame(tick);
           else canvas.width = 0;
@@ -92,7 +94,8 @@ function createReveal(image: HTMLImageElement, canvas: HTMLCanvasElement) {
   small.drawImage(image, 0, 0, COLUMNS, ROWS);
   const pixels = small.getImageData(0, 0, COLUMNS, ROWS).data;
 
-  const ratio = Math.min(2, window.devicePixelRatio || 1);
+  // One canvas pixel per CSS pixel keeps each frame light. The sharp photo is the image underneath.
+  const ratio = 1;
   const width = (canvas.width = Math.round(canvas.clientWidth * ratio));
   const height = (canvas.height = Math.round(canvas.clientHeight * ratio));
   ctx.imageSmoothingQuality = "high";
