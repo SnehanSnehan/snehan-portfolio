@@ -137,7 +137,13 @@ function createReveal(image: HTMLImageElement, canvas: HTMLCanvasElement) {
 
   return (seconds: number) => {
     if (seconds >= TOTAL) {
-      ctx.drawImage(full.canvas, 0, 0);
+      // The finished frame is drawn at the screen's real density, straight from the photo, so it is as
+      // sharp as the photo behind it. The size comes from the canvas's own box, as for the frames before.
+      const sharpRatio = Math.min(2, window.devicePixelRatio || 1);
+      const sharpW = (canvas.width = Math.round(canvas.clientWidth * sharpRatio));
+      const sharpH = (canvas.height = Math.round(canvas.clientHeight * sharpRatio));
+      ctx.imageSmoothingQuality = "high"; // resizing the canvas resets this
+      ctx.drawImage(image, 0, 0, sharpW, sharpH);
       return;
     }
     ctx.fillStyle = "#1a2230"; // --surface
