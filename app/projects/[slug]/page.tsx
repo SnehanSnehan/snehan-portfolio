@@ -14,6 +14,7 @@ import DissertationGapExplorer from "../../components/graphics/DissertationGapEx
 import NtpfLongWaitExplorer from "../../components/graphics/NtpfLongWaitExplorer";
 import NtpfReportScreenshots from "../../components/NtpfReportScreenshots";
 import SpatialConfoundingExplorer from "../../components/graphics/SpatialConfoundingExplorer";
+import ChurnCatchExplorer from "../../components/graphics/ChurnCatchExplorer";
 import DublinCommuteFigures from "../../components/DublinCommuteFigures";
 import IronmanExplorerLazy from "../../components/graphics/IronmanExplorerLazy";
 import HealthExplorerLazy from "../../components/graphics/HealthExplorerLazy";
@@ -317,6 +318,23 @@ export default async function ProjectDetailPage({
               </p>
             </section>
           </>
+        )}
+
+        {slug === "bank-customer-churn-prediction" && (
+          <section aria-labelledby="explore-bank-churn">
+            <h2
+              id="explore-bank-churn"
+              className="font-mono text-xs uppercase tracking-wide text-muted"
+            >
+              Explore the models
+            </h2>
+            <div className="mt-4">
+              <ChurnCatchExplorer />
+            </div>
+            <p className="mt-3 font-mono text-xs text-muted">
+              Test set of 2,000 customers. Counts from the confusion matrices in the notebook.
+            </p>
+          </section>
         )}
 
         {slug === "msc-dissertation-student-satisfaction" && (

@@ -1,7 +1,7 @@
 # Project Data Update — replaces Section 5 of PORTFOLIO_SPEC.md
 
 This document supersedes the original 3-project list in PORTFOLIO_SPEC.md Section 5.
-The site now has **9 real projects**, all with confirmed GitHub links. The
+The site now has **10 real projects**, all with confirmed GitHub links. The
 "Explainable AI for Precision Agriculture" project from the original spec has been
 **dropped** — no real repo exists for it, and it must not appear on the live site.
 
@@ -18,19 +18,20 @@ Chosen by name: the `featuredSlugs` list in `app/lib/projects.ts`.
 The AI job market project is no longer featured but stays on `/projects`, and the
 About page still links to it.
 
-## Full list (`/projects` page — all 9, in this order)
+## Full list (`/projects` page — all 10, in this order)
 
 1. MSc Dissertation: Student Satisfaction in Irish Higher Education
 2. Irish Hospital Waiting List Dashboard (Power BI)
 3. Bus Stops and Car Commuting in Dublin: Spatial Regression
-4. Graduate Job & Internship Tracker
-5. E-Commerce Customer Churn Analysis
-6. AI-Powered Job Market Intelligence & Skill Gap Analyzer
-7. Tourism Infrastructure Spatial Analysis
-8. Global Health Indicators Analysis
-9. Ironman Ireland 2022: Performance Analysis
+4. Bank Customer Churn Prediction
+5. Graduate Job & Internship Tracker
+6. E-Commerce Customer Churn Analysis
+7. AI-Powered Job Market Intelligence & Skill Gap Analyzer
+8. Tourism Infrastructure Spatial Analysis
+9. Global Health Indicators Analysis
+10. Ironman Ireland 2022: Performance Analysis
 
-Each of the 9 needs its own detail page at `/projects/[slug]`, same pattern as
+Each of the 10 needs its own detail page at `/projects/[slug]`, same pattern as
 before (full STAR case study, Action-weighted).
 
 ---
@@ -395,6 +396,63 @@ no claim that any part was Snehan's alone, and do not name the teammates.)
 - **Banner:** `DublinCommuteIllustration` (card) and
   `DublinCommuteIllustrationLarge` (detail page): a bus stop, a bus, a car and a
   grid of map cells. Decorative only, no data.
+
+---
+
+## 10. Bank Customer Churn Prediction
+
+(Listed fourth, after the Dublin bus stops project. An individual project,
+December 2025 to February 2026, in Python.)
+
+**Repo:** `https://github.com/SnehanSnehan/customer-churn-prediction`
+**Slug:** `bank-customer-churn-prediction`
+**Tags:** Python, Scikit-learn, Random Forest, XGBoost, SHAP
+
+- **Situation, Task, Action, Result, card summary, metrics and meta
+  description:** as written in `app/lib/projects.ts`, which is the copy on the
+  page. Every figure comes from the saved outputs of
+  `Churn_Project_Main_one.ipynb`, except the baseline, which is computed (see
+  below).
+- **Key figures** (notebook outputs): 10,000 customers, 11 features after
+  encoding (gender 0/1, country one-hot with France as the reference); 2,037 left
+  (20.37%), 7,963 stayed. Stratified 80/20 split: 8,000 train, 2,000 test (407
+  left, 1,593 stayed). Confusion matrices on the test set:
+
+  | Model | Accuracy | TN | FP | FN | TP | Precision | Recall | F1 |
+  |---|---|---|---|---|---|---|---|---|
+  | Logistic regression | 80.80% | 1,540 | 53 | 331 | 76 | 0.589 | 0.187 | 0.28 |
+  | Random Forest | 86.80% | 1,551 | 42 | 222 | 185 | 0.815 | 0.455 | 0.58 |
+  | XGBoost | 86.45% | 1,525 | 68 | 203 | 204 | 0.75 | 0.501 | 0.60 |
+
+  Random Forest feature importance: age 0.358, products_number 0.272, balance
+  0.090. SHAP TreeExplainer on the first 500 test rows. Average age: 44.8 for
+  customers who left, 37.4 for those who stayed.
+- **Baseline (computed, not in the notebook):** predicting that nobody leaves
+  scores 1,593 / 2,000 = 79.65% on the test set. Lead the Result with recall and
+  precision, not accuracy.
+- **Do not write** "production ready", "validated for deployment" or "81%
+  confidence". The notebook's documentation cell claims cross-validation, but the
+  code uses one train/test split with no cross-validation, and the README's
+  "86.80% accuracy" headline hides the low recall.
+- **Limitations (must stay on the page):** one train/test split, no
+  cross-validation; no hyperparameter tuning; class imbalance not handled (no
+  class weights or resampling) and the default 0.5 threshold, hence the low
+  recall; impurity-based importance can overstate continuous features; public
+  Kaggle dataset. Next step: tune the threshold or class weights.
+- **Data note:** Data: Bank Customer Churn dataset (Kaggle). Not included in the
+  repository. (The repo's `customer_churn_project.zip` does contain a copy of the
+  raw CSV; this wording was kept at Snehan's request.)
+- **Graphic:** `ChurnCatchExplorer` ("Accuracy hides the misses"). A toggle
+  between predicting nobody churns, logistic regression, Random Forest and
+  XGBoost, showing the 407 leavers as caught or missed and the false alarms among
+  the 1,593 who stayed. All values live in the one `FIGURES` const at the top of
+  the file, with comments citing the notebook cells. Caption: Test set of 2,000
+  customers. Counts from the confusion matrices in the notebook.
+- **Banner:** `BankChurnIllustration` (card) and `BankChurnIllustrationLarge`
+  (detail page): a bank, customers who stay, and customers walking away, one of
+  them ringed. Decorative only, no data.
+- **Skills short name:** "Bank churn". The e-commerce project's short name is
+  "E-commerce churn", so the two are not confused.
 
 ---
 

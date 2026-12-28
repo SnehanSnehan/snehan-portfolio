@@ -117,6 +117,30 @@ export const projects: Project[] = [
     countUp: false,
   },
   {
+    slug: "bank-customer-churn-prediction",
+    title: "Bank Customer Churn Prediction",
+    tags: ["Python", "Scikit-learn", "Random Forest", "XGBoost", "SHAP"],
+    githubUrl: "https://github.com/SnehanSnehan/customer-churn-prediction",
+    dataNote: "Data: Bank Customer Churn dataset (Kaggle). Not included in the repository.",
+    metaDescription:
+      "Saying nobody churns already scores 79.65%. A Random Forest caught 185 of the 407 bank customers who left; XGBoost caught 204, with more false alarms.",
+    situation:
+      "A bank that only notices customers leaving once they have gone has no chance to keep them. The Bank Customer Churn dataset on Kaggle describes 10,000 customers: credit score, country, gender, age, years with the bank, balance, number of products, whether they have a credit card, whether they are an active member and estimated salary, and whether they left. 2,037 of them (20.37%) left and 7,963 stayed. With four in five customers staying, a model can look accurate while catching very few of the people who leave.",
+    cardSummary:
+      "Which bank customers are about to leave? Three models on 10,000 customers, judged on how many leavers they catch, not only on accuracy.",
+    task: "An individual project (December 2025 to February 2026): train models that flag the customers likely to leave, find out which customer details drive the predictions, and package the best model so it can score a new customer.",
+    action:
+      "In Python I encoded gender as 0 or 1 and country as two one-hot columns (Germany and Spain, with France as the reference), dropped the customer ID, and so had 11 features. I split the data 80/20 in scikit-learn, with stratification so both sets kept the same churn rate: 8,000 customers to train on and 2,000 to test, of whom 407 had left and 1,593 had stayed. I scaled the features with StandardScaler, fitted on the training set only. I trained three models on the same split: logistic regression and a Random Forest (100 trees, maximum depth 10) in scikit-learn, and XGBoost (100 trees, depth 6, learning rate 0.1), and compared their confusion matrices, precision and recall for the customers who left, as well as accuracy. To see what drove the Random Forest, I ranked its feature importances and ran SHAP (TreeExplainer) on 500 test customers. Finally I saved the trained models and the scaler, and wrote a prediction function that takes one customer's details and returns a churn probability and a risk level.",
+    result:
+      "Saying nobody churns already scores 79.65%. The Random Forest catches 185 of the 407 customers who left; XGBoost catches 204, with more false alarms. (The 79.65% is computed from the test set, where 1,593 of the 2,000 customers stayed; the notebook does not report it.) The Random Forest had the highest accuracy, 86.80%, and the fewest false alarms: it wrongly flagged 42 of the 1,593 customers who stayed, so 81.5% of the customers it flagged really left (precision 0.815), but it missed 222 of the leavers (recall 0.455, F1 0.58). XGBoost (86.45% accuracy) flagged 68 customers who stayed (precision 0.75) and caught half the leavers (recall 0.501, F1 0.60). Logistic regression reached 80.80% accuracy, only 1.15 points above predicting that nobody leaves, and caught 76 of the 407. In the Random Forest, age (importance 0.358) and number of products (0.272) mattered most; the customers who left were 44.8 years old on average, against 37.4 for those who stayed. Limitations: the models were compared on one train/test split, with no cross-validation, and with fixed settings and no hyperparameter tuning. The class imbalance was not handled (no class weights or resampling) and every model used the default 0.5 threshold, which is why recall is low. Impurity-based feature importance can overstate continuous features such as age and balance. The data is a public Kaggle dataset. Next step: tune the threshold or the class weights to trade some precision for more recall.",
+    metrics: [
+      "10,000 bank customers, 20.37% left",
+      "79.65% accuracy for predicting nobody leaves",
+      "Random Forest: 185 of 407 leavers caught",
+      "XGBoost: 204 of 407 leavers caught",
+    ],
+  },
+  {
     slug: "graduate-job-internship-tracker",
     title: "Graduate Job & Internship Tracker",
     tags: ["MERN", "Docker", "JWT Auth", "REST APIs"],

@@ -10,6 +10,7 @@ const HOSPITAL = "ntpf-waiting-list-dashboard";
 const BUS = "dublin-bus-stops-car-commuting";
 const TRACKER = "graduate-job-internship-tracker";
 const CHURN = "ecommerce-churn-analysis";
+const BANK = "bank-customer-churn-prediction";
 const JOBS = "ai-job-market-intelligence";
 const TOURISM = "tourism-spatial-analysis";
 const HEALTH = "global-health-indicators-analysis";
@@ -18,7 +19,8 @@ const IRONMAN = "ironman-ireland-2022-analysis";
 /** Short names, in the order they are listed. */
 export const SHORT_NAMES: Record<string, string> = {
   [DISSERTATION]: "MSc dissertation",
-  [CHURN]: "Customer churn",
+  [CHURN]: "E-commerce churn",
+  [BANK]: "Bank churn",
   [HEALTH]: "Global health",
   [IRONMAN]: "Ironman 2022",
   [HOSPITAL]: "Hospital dashboard",
@@ -44,6 +46,7 @@ export const SKILL_GROUPS: { category: string; skills: SkillEntry[] }[] = [
       {
         name: "Python",
         uses: [
+          { slug: BANK, how: "Trained and compared three churn models with scikit-learn and XGBoost" },
           { slug: JOBS, how: "Built the pipeline that cleans 12,217 job postings" },
           { slug: BUS, how: "Team project: we fitted the regressions with geopandas, spreg and statsmodels" },
         ],
@@ -88,12 +91,22 @@ export const SKILL_GROUPS: { category: string; skills: SkillEntry[] }[] = [
         uses: [
           { slug: DISSERTATION, how: "Hosmer-Lemeshow test, ROC/AUC and a second model type" },
           { slug: CHURN, how: "Compared with a baseline and reported there was no useful signal" },
+          { slug: BANK, how: "Compared three models against a do-nothing baseline using precision and recall" },
           { slug: BUS, how: "Team project: we checked collinearity and used robust standard errors" },
         ],
       },
-      { name: "Scikit-learn", uses: [] },
-      { name: "Random Forest & XGBoost", uses: [] },
-      { name: "SHAP Explainability", uses: [] },
+      {
+        name: "Scikit-learn",
+        uses: [{ slug: BANK, how: "Scaled the features, split the data and trained logistic regression and a Random Forest" }],
+      },
+      {
+        name: "Random Forest & XGBoost",
+        uses: [{ slug: BANK, how: "Caught 185 (Random Forest) and 204 (XGBoost) of the 407 customers who left" }],
+      },
+      {
+        name: "SHAP Explainability",
+        uses: [{ slug: BANK, how: "Explained the Random Forest's predictions for 500 test customers" }],
+      },
     ],
   },
   {
