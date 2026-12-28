@@ -9,6 +9,8 @@ import SkillIcon from "./SkillIcon";
 
 const ALL = "All";
 const SKILLS = SKILL_GROUPS.flatMap((g) => g.skills.map((s) => ({ ...s, category: g.category })));
+/** Only skills with a project on this site get a tile; the rest are listed as text under the grid. */
+const TILES = SKILLS.filter((s) => s.uses.length > 0);
 const TILE_LABELS: Record<string, string> = {
   "Regression & Statistical Modelling": "Regression",
   "Data Visualisation": "Data Viz",
@@ -30,7 +32,8 @@ export default function SkillTiles() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const answerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotionAfterHydration();
-  const shown = SKILLS.filter((s) => group === ALL || s.category === group);
+  const shown = TILES.filter((s) => group === ALL || s.category === group);
+  const familiar = SKILLS.filter((s) => s.uses.length === 0 && (group === ALL || s.category === group));
   const skill = SKILLS.find((s) => s.name === chosen)!;
 
   function filter(next: string) {
@@ -39,8 +42,8 @@ export default function SkillTiles() {
     if (section) section.style.minHeight = next === ALL ? "" : `${section.offsetHeight}px`;
     setGroup(next);
     // Keep the box below in step with what is visible.
-    const visible = SKILLS.filter((s) => next === ALL || s.category === next);
-    if (!visible.some((s) => s.name === chosen)) setChosen(visible.find((s) => s.uses.length > 0)!.name);
+    const visible = TILES.filter((s) => next === ALL || s.category === next);
+    if (!visible.some((s) => s.name === chosen)) setChosen(visible[0].name);
   }
 
   function choose(name: string) {
@@ -79,24 +82,28 @@ export default function SkillTiles() {
         variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.035 } } }}
       >
         <AnimatePresence mode="popLayout">
-          {shown.map(({ name, uses }) => (
+          {shown.map(({ name }) => (
             <motion.li
               key={name}
               layout={!shouldReduceMotion}
-              custom={SKILLS.findIndex((s) => s.name === name)}
+              custom={TILES.findIndex((s) => s.name === name)}
               variants={{
                 hidden: (i: number) => ({ opacity: 0, scale: 0.5, ...scatter(i) }),
                 visible: { opacity: 1, scale: 1, x: 0, y: 0, rotate: 0, transition: { type: "spring", stiffness: 130, damping: 17 } },
               }}
               exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.6, transition: { duration: 0.18 } }}
             >
-              <Tile name={name} count={uses.length} chosen={chosen === name} onChoose={() => choose(name)} />
+              <Tile name={name} chosen={chosen === name} onChoose={() => choose(name)} />
             </motion.li>
           ))}
         </AnimatePresence>
       </motion.ul>
 
-      <p className="mt-4 text-xs text-muted">Dimmed skills don&apos;t have a project on this site yet.</p>
+      {familiar.length > 0 && (
+        <p className="mt-4 text-xs text-muted">
+          Also familiar with: {familiar.map((s) => s.name).join(", ")}. No project on this site yet.
+        </p>
+      )}
 
       <div ref={answerRef} role="status" className="mt-6 scroll-mb-6 rounded-lg border border-border bg-surface p-5 sm:p-6">
         <p className="font-display text-lg font-semibold">
@@ -132,7 +139,7 @@ export default function SkillTiles() {
   );
 }
 
-function Tile({ name, count, chosen, onChoose }: { name: string; count: number; chosen: boolean; onChoose: () => void }) {
+function Tile({ name, chosen, onChoose }: { name: string; chosen: boolean; onChoose: () => void }) {
   const look = "flex h-full w-full flex-col items-center gap-2.5 rounded-xl border px-1.5 py-4 text-center text-xs";
   const content = (
     <>
@@ -140,8 +147,6 @@ function Tile({ name, count, chosen, onChoose }: { name: string; count: number; 
       <span>{TILE_LABELS[name] ?? name}</span>
     </>
   );
-  // A skill without a project on this site is shown, but there is nothing to open.
-  if (count === 0) return <div className={`${look} border-border bg-surface/40 text-muted`}>{content}</div>;
   return (
     <button
       type="button"
