@@ -75,7 +75,7 @@ export default function SkillTiles() {
       <motion.ul
         key={shouldReduceMotion ? "still" : "moving"}
         // The clip stops waiting tiles from making the page scroll sideways.
-        className="-mx-6 mt-6 grid grid-cols-3 gap-3 min-[430px]:grid-cols-4 overflow-x-clip px-6 sm:grid-cols-6"
+        className="-mx-6 mt-6 grid auto-rows-fr grid-cols-3 gap-3 min-[430px]:grid-cols-4 overflow-x-clip px-6 sm:grid-cols-6"
         initial={shouldReduceMotion ? "visible" : "hidden"}
         whileInView="visible"
         viewport={{ once: true, amount: 0.25 }}
