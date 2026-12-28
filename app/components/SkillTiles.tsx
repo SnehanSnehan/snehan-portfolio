@@ -14,7 +14,6 @@ const TILE_LABELS: Record<string, string> = {
   "Data Visualisation": "Data Viz",
   "Random Forest & XGBoost": "Forests & XGBoost",
   "SHAP Explainability": "SHAP",
-  "Docker & GitLab CI/CD": "Docker & CI/CD",
 };
 
 /** Where a tile starts before it flies into the grid. Fixed per tile, so it is the same every time. */

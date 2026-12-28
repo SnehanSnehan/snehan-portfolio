@@ -25,7 +25,6 @@ const ICONS: Record<string, ReactNode> = {
   QGIS: [line("M16 4L28 10L16 16L4 10Z"), line("M4 16L16 22L28 16"), line("M4 22L16 28L28 22")],
   Streamlit: [line("M4 6H28V26H4Z"), line("M4 11H28"), line("M9 17H23"), line("M9 22H18"), dot(18, 17, 2), dot(12, 22, 2)],
   "Node & MongoDB": [line("M5 5H27V13H5Z"), line("M5 19H27V27H5Z"), line("M16 13V19"), dot(10, 9), dot(10, 23)],
-  "Docker & GitLab CI/CD": [line("M4 18H12V26H4Z"), line("M12 18H20V26H12Z"), line("M8 10H16V18H8Z"), line("M22 8H28"), line("M25 5L28 8L25 11")],
   "Next.js & React": [line("M4 6H28V26H4Z"), line("M4 11H28"), line("M13 15L9.500 18.500L13 22"), line("M19 15L22.500 18.500L19 22")],
   Git: [line("M10 9V23"), line("M10 19C10 14 22 18 22 11"), dot(10, 7, 2.4), dot(10, 25, 2.4), dot(22, 9, 2.4)],
   Java: [line("M12 5C6 5 11 16 5 16C11 16 6 27 12 27"), line("M20 5C26 5 21 16 27 16C21 16 26 27 20 27"), dot(16, 16)],
