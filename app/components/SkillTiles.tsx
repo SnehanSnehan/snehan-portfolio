@@ -143,7 +143,8 @@ export default function SkillTiles() {
 }
 
 function Tile({ name, chosen, onChoose }: { name: string; chosen: boolean; onChoose: () => void }) {
-  const look = "flex h-full w-full flex-col items-center gap-2.5 rounded-xl border px-1.5 py-4 text-center text-xs";
+  // One minimum height that fits a two-line label, so tiles match under every filter.
+  const look = "flex h-full min-h-28 w-full flex-col items-center gap-2.5 rounded-xl border px-1.5 py-4 text-center text-xs";
   const content = (
     <>
       <SkillIcon name={name} />
