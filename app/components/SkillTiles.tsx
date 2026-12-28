@@ -54,14 +54,14 @@ export default function SkillTiles() {
 
   return (
     <div ref={sectionRef} className="mt-6">
-      <div role="group" aria-label="Filter skills" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter skills" className="flex flex-wrap gap-x-2 gap-y-3.5">
         {[ALL, ...SKILL_GROUPS.map((g) => g.category)].map((name) => (
           <button
             key={name}
             type="button"
             aria-pressed={group === name}
             onClick={() => filter(name)}
-            className={`tap-target rounded-full border px-3.5 py-1 text-sm transition-colors ${
+            className={`tap-target rounded-full border px-3.5 py-1 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${
               group === name ? "border-accent text-accent" : "border-border text-muted hover:border-accent hover:text-accent"
             }`}
           >
@@ -146,7 +146,7 @@ function Tile({ name, count, chosen, onChoose }: { name: string; count: number; 
       type="button"
       aria-pressed={chosen}
       onClick={onChoose}
-      className={`${look} skill-tile transition-[color,border-color,box-shadow,background-color] duration-300 ${
+      className={`${look} skill-tile transition-[color,border-color,box-shadow,background-color] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${
         chosen
           ? "border-accent bg-surface text-accent shadow-[0_0_24px_-6px_rgba(232,163,61,0.55)]"
           : "border-border bg-surface text-foreground hover:border-accent hover:text-accent"
