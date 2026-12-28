@@ -439,9 +439,8 @@ December 2025 to February 2026, in Python.)
   class weights or resampling) and the default 0.5 threshold, hence the low
   recall; impurity-based importance can overstate continuous features; public
   Kaggle dataset. Next step: tune the threshold or class weights.
-- **Data note:** Data: Bank Customer Churn dataset (Kaggle). Not included in the
-  repository. (The repo's `customer_churn_project.zip` does contain a copy of the
-  raw CSV; this wording was kept at Snehan's request.)
+- **Data note:** Data: Bank Customer Churn dataset (Kaggle). The notebook
+  downloads it from Kaggle.
 - **Graphic:** `ChurnCatchExplorer` ("Accuracy hides the misses"). A toggle
   between predicting nobody churns, logistic regression, Random Forest and
   XGBoost, showing the 407 leavers as caught or missed and the false alarms among

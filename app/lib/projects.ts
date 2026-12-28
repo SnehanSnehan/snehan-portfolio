@@ -121,7 +121,7 @@ export const projects: Project[] = [
     title: "Bank Customer Churn Prediction",
     tags: ["Python", "Scikit-learn", "Random Forest", "XGBoost", "SHAP"],
     githubUrl: "https://github.com/SnehanSnehan/customer-churn-prediction",
-    dataNote: "Data: Bank Customer Churn dataset (Kaggle). Not included in the repository.",
+    dataNote: "Data: Bank Customer Churn dataset (Kaggle). The notebook downloads it from Kaggle.",
     metaDescription:
       "Saying nobody churns already scores 79.65%. A Random Forest caught 185 of the 407 bank customers who left; XGBoost caught 204, with more false alarms.",
     situation:
