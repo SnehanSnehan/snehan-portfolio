@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { SHORT_NAMES, SKILL_GROUPS } from "../lib/skills";
@@ -31,6 +31,8 @@ export default function SkillTiles() {
   const [chosen, setChosen] = useState("R");
   const sectionRef = useRef<HTMLDivElement>(null);
   const answerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLUListElement>(null);
+  const inView = useInView(gridRef, { once: true, amount: 0.25 });
   const shouldReduceMotion = useReducedMotionAfterHydration();
   const shown = TILES.filter((s) => group === ALL || s.category === group);
   const familiar = SKILLS.filter((s) => s.uses.length === 0 && (group === ALL || s.category === group));
@@ -76,9 +78,10 @@ export default function SkillTiles() {
         key={shouldReduceMotion ? "still" : "moving"}
         // The clip stops waiting tiles from making the page scroll sideways.
         className="-mx-6 mt-6 grid auto-rows-fr grid-cols-3 gap-3 min-[430px]:grid-cols-4 overflow-x-clip px-6 sm:grid-cols-6"
+        ref={gridRef}
         initial={shouldReduceMotion ? "visible" : "hidden"}
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.25 }}
+        // Driven by state, so tiles that come back after a filter change also settle into place.
+        animate={shouldReduceMotion || inView ? "visible" : "hidden"}
         variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.035 } } }}
       >
         <AnimatePresence mode="popLayout">
