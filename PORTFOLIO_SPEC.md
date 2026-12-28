@@ -170,7 +170,7 @@ Scientist / ML Engineer roles across Ireland, + contact links
 
 ### Skills (4 groups, icon tiles, no bars)
 
-The live list is in app/lib/skills.ts, with the project behind each skill. Design locked
+The live list is in app/lib/skills.ts, with the project behind each skill. Only skills with a project here get a tile; the others are listed as text under the grid ("Also familiar with"). Design locked
 
 - **Data & Analysis:** Python, R, SQL, Power BI, Data Cleaning
 - **ML & AI:** Scikit-learn, Deep Learning, Explainable AI, Statistical Modelling
