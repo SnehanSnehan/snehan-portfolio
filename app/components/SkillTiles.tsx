@@ -97,6 +97,8 @@ export default function SkillTiles() {
         </AnimatePresence>
       </motion.ul>
 
+      <p className="mt-4 text-xs text-muted">Dimmed skills don&apos;t have a project on this site yet.</p>
+
       <div ref={answerRef} role="status" className="mt-6 scroll-mb-6 rounded-lg border border-border bg-surface p-5 sm:p-6">
         <p className="font-display text-lg font-semibold">
           {skill.name}{" "}

@@ -118,7 +118,7 @@ export const SKILL_GROUPS: { category: string; skills: SkillEntry[] }[] = [
       { name: "Node & MongoDB", uses: [{ slug: TRACKER, how: "Built the Express server, login and API routes" }] },
       { name: "Docker & GitLab CI/CD", uses: [{ slug: TRACKER, how: "Coordinated the team's GitLab branching; teammates built the Docker setup" }] },
       { name: "Next.js & React", uses: [] },
-      { name: "Git", uses: [] },
+      { name: "Git", uses: [{ slug: TRACKER, how: "Coordinated the team's GitLab branching strategy and repository setup" }] },
       { name: "Java", uses: [] },
     ],
   },
