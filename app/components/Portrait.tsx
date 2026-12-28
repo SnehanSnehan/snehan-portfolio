@@ -33,8 +33,21 @@ export default function Portrait() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let raf = 0;
+    let timer = 0;
     let cancelled = false;
+    let revealDone = false;
+    let photoShown = false;
     const opened = performance.now();
+
+    // The reveal clears once it has finished and the photo behind it has fully faded in.
+    const clearWhenReady = () => {
+      if (revealDone && photoShown) canvas.width = 0;
+    };
+    const onPhotoShown = () => {
+      photoShown = true;
+      clearWhenReady();
+    };
+    image.addEventListener("animationend", onPhotoShown);
 
     image.decode().then(
       () => {
@@ -43,14 +56,23 @@ export default function Portrait() {
         const frame = createReveal(image, canvas);
         if (!frame) return;
         const start = performance.now();
+        // Safety net: the canvas always clears, even if the fade-in never reports its end.
+        timer = window.setTimeout(() => {
+          revealDone = photoShown = true;
+          clearWhenReady();
+        }, (TOTAL + 2) * 1000);
         let frames = 0;
         const tick = (now: number) => {
           const seconds = (now - start) / 1000;
           // Every other frame is smooth enough and halves the work. The finished frame is always drawn.
           if (frames++ % 2 === 0 || seconds >= TOTAL) frame(seconds);
-          // Stays up until the photo behind it has fully faded in, then clears.
-          if (seconds < TOTAL + 1) raf = requestAnimationFrame(tick);
-          else canvas.width = 0;
+          if (seconds < TOTAL) {
+            raf = requestAnimationFrame(tick);
+          } else {
+            // The last frame stays up until the photo behind it has fully faded in.
+            revealDone = true;
+            clearWhenReady();
+          }
         };
         raf = requestAnimationFrame(tick);
       },
@@ -60,6 +82,8 @@ export default function Portrait() {
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      image.removeEventListener("animationend", onPhotoShown);
     };
   }, []);
 
