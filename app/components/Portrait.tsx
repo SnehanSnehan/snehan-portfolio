@@ -36,8 +36,16 @@ export default function Portrait() {
     let timer = 0;
     let cancelled = false;
     let revealDone = false;
-    let photoShown = false;
+    // If the photo's fade-in finished before this code ran, its end event has already gone by.
+    let photoShown = image.getAnimations().length === 0 && getComputedStyle(image).opacity === "1";
     const opened = performance.now();
+
+    // True once the photo has begun to show: it is no longer fully transparent, or its fade-in is past its delay.
+    const photoStarted = () =>
+      Number(getComputedStyle(image).opacity) > 0 ||
+      image
+        .getAnimations()
+        .some((a) => a.playState === "finished" || Number(a.currentTime ?? 0) >= Number(a.effect?.getTiming().delay ?? 0));
 
     // The reveal clears once it has finished and the photo behind it has fully faded in.
     const clearWhenReady = () => {
@@ -53,6 +61,8 @@ export default function Portrait() {
       () => {
         // On a slow connection the photo is already fading in, so leave it alone.
         if (cancelled || performance.now() - opened > 600) return;
+        // On a slow page load the photo can already be showing. Then the dots would hide it again, so skip them.
+        if (photoStarted()) return;
         const frame = createReveal(image, canvas);
         if (!frame) return;
         const start = performance.now();
