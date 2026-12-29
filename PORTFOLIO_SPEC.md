@@ -60,7 +60,8 @@ Shared layout: persistent header (logo + nav links + "Get in touch" CTA) and foo
 
 - Amber particles on a 2D canvas spell the headline, then play the five steps of a
   data science project in a loop: cleaning, exploring, grouping, training, predicting
-- Above the headline, a line chart draws itself and bends into "Snehan" in handwriting
+- Above the headline, a noisy line chart settles into a straight trend line and "Snehan" rises out of it in
+  printed letters (TrendName.tsx). It plays once and stays still. Design locked
 - Data science subjects only, and the particles always stay inside the hero
 - Visitors can jump to a step, pause everything, or point at a skill tag to spell it
 - With `prefers-reduced-motion` on, one finished picture is shown and nothing moves
@@ -68,7 +69,7 @@ Shared layout: persistent header (logo + nav links + "Get in touch" CTA) and foo
 
 ### Motion
 
-- Hero: the data science story and the signature (see above)
+- Hero: the data science story and the name with its trend line (see above)
 - Featured project cards: tilt towards the mouse, and their drawings play on hover
   and once on first view
 - About photo: data points form the portrait once when the page opens (Portrait.tsx)

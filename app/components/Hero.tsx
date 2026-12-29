@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import SpotlightSection from "./SpotlightSection";
 import Magnetic from "./Magnetic";
 import ParticleFrame, { useParticleStage } from "./ParticleFrame";
-import SignatureName from "./SignatureName";
+import TrendName from "./TrendName";
 import TechStackTags, { type Skill } from "./TechStackTags";
 import { GITHUB_URL, LINKEDIN_URL } from "../lib/links";
 
@@ -21,7 +20,6 @@ const TECH_STACK: Skill[] = [
 
 export default function Hero() {
   const { canvasRef, headlineRef, frameRef, stageRef, scene, word } = useParticleStage();
-  const [paused, setPaused] = useState(false);
 
   return (
     // overflow-hidden keeps every particle inside the hero
@@ -34,7 +32,7 @@ export default function Hero() {
       <SpotlightSection className="mx-auto grid w-full max-w-5xl flex-1 items-center gap-10 px-6 py-16 sm:grid-cols-2">
         <div className="flex flex-col items-start gap-6">
           <div>
-            <SignatureName paused={paused} />
+            <TrendName />
             <h1
               ref={headlineRef}
               className="font-display text-4xl font-semibold leading-tight sm:text-5xl"
@@ -94,7 +92,6 @@ export default function Hero() {
           stageRef={stageRef}
           scene={scene}
           word={word}
-          onPausedChange={setPaused}
         />
       </SpotlightSection>
     </div>
