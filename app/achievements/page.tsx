@@ -14,6 +14,8 @@ const VOLUNTEERING = [
   {
     role: "International Student Ambassador, Maynooth University",
     dates: "2025–Present",
+    description:
+      "Represented Maynooth University by welcoming and supporting prospective and incoming international students. Assisted with university events, student engagement activities and campus visits, providing information about university life, academic programmes and student services. Shared personal experiences to help international students settle into the university community and supported initiatives that promote an inclusive and welcoming campus environment.",
   },
   {
     role: "Secretary, Kalarava Cultural Club",
